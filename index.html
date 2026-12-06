@@ -53,7 +53,7 @@
     <div class="max-w-3xl mx-auto px-5 py-3.5 flex items-center justify-between gap-4">
       <button type="button" onclick="goHome()" title="Ana Menüye Dön" class="text-left group focus:outline-none">
         <div class="text-xs sm:text-sm font-semibold tracking-tight text-brand-navy group-hover:text-brand-burgundy transition">
-          Çarşıbaşı x PM Tailor Made Consulting <span class="font-bold">PM AI & KNOWLEDGE OS</span>
+          Çarşıbaşı x PM Tailor Made Consulting <span class="font-bold">PM AI & KNOWLEDGE OS</span> •
         </div>
       </button>
 
@@ -72,22 +72,22 @@
 
     <!-- 1. GİRİŞ EKRANI -->
     <section id="login-view" class="space-y-8">
-      <!-- Marka & Karşılama Kartı -->
-      <div class="bg-white rounded-3xl p-7 md:p-9 shadow-apple border border-black/[0.04] space-y-6">
+      <div class="bg-white rounded-3xl p-7 md:p-10 shadow-apple border border-black/[0.04] space-y-6">
         <div class="text-center space-y-2">
-          <!-- Görseldeki koyu zemini kırpıp sadeleştirilmiş büyük Çarşıbaşı başlığı + logo -->
-          <div class="flex flex-col items-center justify-center gap-2">
-            <img
-              src="./carsibasi-logo.png.jpg"
-              alt="Çarşıbaşı"
-              onerror="this.style.display='none';"
-              class="h-14 w-auto object-contain rounded-xl bg-white p-1"
-            />
-            <h1 class="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-[#1D1D1F]">
+          <div class="flex flex-col items-center justify-center gap-3">
+            <div class="w-16 h-16 rounded-full overflow-hidden flex items-center justify-center bg-[#FBFBFD] border border-brand-gold/30 shadow-sm">
+              <img
+                src="./carsibasi-logo.png.jpg"
+                alt="Çarşıbaşı"
+                onerror="this.parentElement.style.display='none';"
+                class="w-full h-full object-cover scale-[1.45] translate-y-2.5"
+              />
+            </div>
+            <h1 class="font-serif text-5xl sm:text-6xl font-bold tracking-tight text-[#1D1D1F] leading-none">
               Çarşıbaşı
             </h1>
           </div>
-          <p class="text-sm md:text-base font-medium text-[#6E6E73]">
+          <p class="text-sm md:text-base font-medium text-[#6E6E73] pt-1">
             Kurumsal Yönetim ve Gizli Oylama
           </p>
         </div>
@@ -160,24 +160,23 @@
         </div>
       </div>
 
-      <!-- Kısa Kullanım Rehberi -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-2xl mx-auto text-center">
         <div class="bg-white rounded-2xl p-4 shadow-apple border border-black/[0.03]">
           <div class="text-xs font-semibold text-brand-navy">1. Kişisel PIN</div>
           <p class="text-[11px] text-[#86868B] mt-1">İlk girişte kendi 4 haneli şifrenizi belirleyin; kimse göremez.</p>
         </div>
         <div class="bg-white rounded-2xl p-4 shadow-apple border border-black/[0.03]">
-          <div class="text-xs font-semibold text-brand-navy">2. Gizli Sandık</div>
-          <p class="text-[11px] text-[#86868B] mt-1">Katılımınız kaydedilir, oy tercihiniz isimsiz kalır.</p>
+          <div class="text-xs font-semibold text-brand-navy">2. Gizli veya Açık Oy</div>
+          <p class="text-[11px] text-[#86868B] mt-1">Karar türüne göre anonim sandık veya isimli oylama yapılır.</p>
         </div>
         <div class="bg-white rounded-2xl p-4 shadow-apple border border-black/[0.03]">
-          <div class="text-xs font-semibold text-brand-navy">3. Karar Arşivi</div>
-          <p class="text-[11px] text-[#86868B] mt-1">Bekleyen oyları verin, tamamlanan ve açık kararları görün.</p>
+          <div class="text-xs font-semibold text-brand-navy">3. Karar & Arşiv</div>
+          <p class="text-[11px] text-[#86868B] mt-1">Kurul üyeleri yeni karar açabilir ve tüm kararları inceleyebilir.</p>
         </div>
       </div>
     </section>
 
-    <!-- 2. ÜYE GİZLİ OYLAMA VE KARAR İNCELEME EKRANI -->
+    <!-- 2. ÜYE EKRANI -->
     <section id="member-view" class="hidden space-y-6 max-w-2xl mx-auto">
       <div class="bg-white rounded-3xl p-6 shadow-apple border border-black/[0.04] flex items-center justify-between gap-3">
         <div>
@@ -191,7 +190,50 @@
       <!-- Aktif Bekleyen Oylama Kartı -->
       <div id="vote-card-container"></div>
 
-      <!-- Kurul Üyesi Karar İnceleme Bölümü (Oylanmakta / Oylanmış / Tüm Kararlar) -->
+      <!-- Kurul Üyesi Yeni Karar Oluşturma -->
+      <div class="bg-white rounded-3xl p-6 md:p-7 shadow-apple border border-black/[0.04] space-y-4">
+        <div>
+          <h3 class="text-base font-semibold text-[#1D1D1F]">Yeni Karar Oluştur</h3>
+          <p class="text-xs text-[#86868B]">Oylamaya açılacak kararı ve sorumlu departman bilgilerini girin.</p>
+        </div>
+        <form id="member-new-decision-form" class="space-y-3">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <input id="md-code" required placeholder="Karar No (YK-2026-02)" class="bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm outline-none focus:bg-white focus:ring-2 focus:ring-brand-navy/20 transition" />
+            <input id="md-title" required placeholder="Karar Başlığı" class="bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm md:col-span-2 outline-none focus:bg-white focus:ring-2 focus:ring-brand-navy/20 transition" />
+          </div>
+          <textarea id="md-desc" rows="2" placeholder="Kararın açıklaması..." class="w-full bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm outline-none focus:bg-white focus:ring-2 focus:ring-brand-navy/20 transition"></textarea>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <input id="md-dept" placeholder="İlgili Departman" class="bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm outline-none focus:bg-white focus:ring-2 focus:ring-brand-navy/20 transition" />
+            <select id="md-assignee" class="bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm text-[#1D1D1F] outline-none focus:bg-white focus:ring-2 focus:ring-brand-navy/20 transition">
+              <option value="">Sorumlu Kişi seçin...</option>
+            </select>
+            <input id="md-due" type="date" class="bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm text-[#6E6E73] outline-none focus:bg-white focus:ring-2 focus:ring-brand-navy/20 transition" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div class="flex items-center justify-between bg-[#F5F5F7] rounded-xl px-3.5 py-2">
+              <label for="md-mode" class="text-xs font-medium text-[#6E6E73]">Oylama Türü:</label>
+              <select id="md-mode" class="bg-transparent text-xs font-semibold text-[#1D1D1F] outline-none">
+                <option value="anonymous">Gizli Oylama (Anonim)</option>
+                <option value="open">Açık Oylama (Anonim Değil)</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between bg-[#F5F5F7] rounded-xl px-3.5 py-2">
+              <label for="md-creator-anon" class="text-xs font-medium text-[#6E6E73]">Açan Kişi:</label>
+              <select id="md-creator-anon" class="bg-transparent text-xs font-semibold text-[#1D1D1F] outline-none">
+                <option value="named">İsmim Görünsün</option>
+                <option value="anonymous">Anonim Olsun</option>
+              </select>
+            </div>
+          </div>
+          <div class="pt-1 flex justify-end">
+            <button type="submit" class="bg-brand-navy hover:bg-brand-navyHover text-white text-sm font-medium px-6 py-3 rounded-full transition">
+              Kararı Oylamaya Aç
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Kurul Üyesi Karar İnceleme Bölümü -->
       <div class="bg-white rounded-3xl p-6 shadow-apple border border-black/[0.04] space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
@@ -233,8 +275,26 @@
           <textarea id="d-desc" rows="2" placeholder="Kararın açıklaması..." class="w-full bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm outline-none focus:bg-white focus:ring-2 focus:ring-brand-navy/20 transition"></textarea>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
             <input id="d-dept" placeholder="İlgili Departman" class="bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm outline-none focus:bg-white focus:ring-2 focus:ring-brand-navy/20 transition" />
-            <input id="d-assignee" placeholder="Sorumlu Kişi" class="bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm outline-none focus:bg-white focus:ring-2 focus:ring-brand-navy/20 transition" />
-            <input id="d-due" type="date" class="bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm text-[#86868B] outline-none focus:bg-white focus:ring-2 focus:ring-brand-navy/20 transition" />
+            <select id="d-assignee" class="bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm text-[#1D1D1F] outline-none focus:bg-white focus:ring-2 focus:ring-brand-navy/20 transition">
+              <option value="">Sorumlu Kişi seçin...</option>
+            </select>
+            <input id="d-due" type="date" class="bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm text-[#6E6E73] outline-none focus:bg-white focus:ring-2 focus:ring-brand-navy/20 transition" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div class="flex items-center justify-between bg-[#F5F5F7] rounded-xl px-3.5 py-2">
+              <label for="d-mode" class="text-xs font-medium text-[#6E6E73]">Oylama Türü:</label>
+              <select id="d-mode" class="bg-transparent text-xs font-semibold text-[#1D1D1F] outline-none">
+                <option value="anonymous">Gizli Oylama (Anonim)</option>
+                <option value="open">Açık Oylama (Anonim Değil)</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between bg-[#F5F5F7] rounded-xl px-3.5 py-2">
+              <label for="d-creator-anon" class="text-xs font-medium text-[#6E6E73]">Açan Kişi:</label>
+              <select id="d-creator-anon" class="bg-transparent text-xs font-semibold text-[#1D1D1F] outline-none">
+                <option value="named">Moderatör (İsimli)</option>
+                <option value="anonymous">Anonim Olsun</option>
+              </select>
+            </div>
           </div>
           <div class="pt-1">
             <button type="submit" class="bg-[#1D1D1F] hover:bg-black text-white text-sm font-medium px-6 py-3 rounded-full transition">Kararı Oylamaya Aç</button>
@@ -243,18 +303,18 @@
       </div>
 
       <div class="space-y-4">
-        <h2 class="text-sm font-semibold text-[#86868B] uppercase tracking-wider px-1">Kararlar ve Gizli Sandık</h2>
+        <h2 class="text-sm font-semibold text-[#86868B] uppercase tracking-wider px-1">Kararlar, PDF Tutanak ve Sandık Sonuçları</h2>
         <div id="admin-decisions-list" class="space-y-5"></div>
       </div>
 
       <div class="bg-white rounded-3xl p-6 md:p-7 shadow-apple border border-black/[0.04] space-y-5">
         <div>
-          <h2 class="text-base font-semibold text-[#1D1D1F]">Kurul Üyeleri</h2>
-          <p class="text-xs text-[#86868B]">Yeni üye ekleyebilir veya şifresini unutan üyelerin PIN kodunu sıfırlayabilirsiniz.</p>
+          <h2 class="text-base font-semibold text-[#1D1D1F]">Kurul Kadrosu (Yalnızca Moderatör)</h2>
+          <p class="text-xs text-[#86868B]">Yeni üye ekleme yalnızca moderatör yetkisiyle yapılabilir; PIN sıfırlama ve kadro yönetimi buradan sağlanır.</p>
         </div>
         <form id="new-member-form" class="flex flex-col sm:flex-row gap-2.5">
-          <input id="m-name" required placeholder="Üye Adı Soyadı" class="bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm flex-1 outline-none focus:bg-white focus:ring-2 focus:ring-brand-navy/20 transition" />
-          <input id="m-role" placeholder="Unvan (Örn: YK Üyesi)" class="bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm flex-1 outline-none focus:bg-white focus:ring-2 focus:ring-brand-navy/20 transition" />
+          <input id="m-name" required placeholder="Yeni Üye Adı Soyadı" class="bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm flex-1 outline-none focus:bg-white focus:ring-2 focus:ring-brand-navy/20 transition" />
+          <input id="m-role" placeholder="Unvan (Örn: Yönetim Kurulu Üyesi)" class="bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm flex-1 outline-none focus:bg-white focus:ring-2 focus:ring-brand-navy/20 transition" />
           <button type="submit" class="bg-brand-navy hover:bg-brand-navyHover text-white text-sm font-medium px-6 py-3 rounded-2xl transition">Üye Ekle</button>
         </form>
         <div id="admin-members-list" class="divide-y divide-black/[0.05]"></div>
@@ -288,12 +348,12 @@
           Kurul Üyesi Girişi sekmesinden adınızı seçtiğinizde, ilk girişinizde yalnızca sizin bileceğiniz 4 rakamdan oluşan gizli bir PIN belirlemeniz istenir. Sonraki tüm oylamalarda aynı PIN ile giriş yaparsınız.
         </div>
         <div class="bg-[#F5F5F7] rounded-2xl p-4">
-          <div class="font-semibold text-[#1D1D1F] mb-1">2. Gizli Sandık ve Kimlik Ayrımı</div>
-          Oy kullandığınız bilgisi katılım takibinde tutulur; ancak oy tercihiniz (Kabul, Ret, Çekimser) isminizle eşleştirilmeden gizli sandığa kaydedilir. PIN kodunuz şifrelenerek saklandığı için kimse şifrenizi göremez veya sizin adınıza oy kullanamaz.
+          <div class="font-semibold text-[#1D1D1F] mb-1">2. Gizli veya Açık Oylama & Anonim Açan Kişi</div>
+          Karar açılırken oylama türünü (Gizli / Açık) ve kararı açan kişinin görünürlüğünü (İsimli / Anonim) seçebilirsiniz.
         </div>
         <div class="bg-[#F5F5F7] rounded-2xl p-4">
-          <div class="font-semibold text-[#1D1D1F] mb-1">3. Karar Arşivi, PDF Tutanak ve Departman Takibi</div>
-          Kurul üyeleri bekleyen kararları oylayabilir, oylanmış veya açık kararların durumunu inceleyebilir. Moderatör panelinden yeni karar açılabilir, oylamalar kapatılabilir, resmi PDF tutanak alınabilir ve departman ilerlemeleri takip edilebilir.
+          <div class="font-semibold text-[#1D1D1F] mb-1">3. Karar Açma, Arşiv, PDF Tutanak ve Departman Takibi</div>
+          Kurul üyeleri yeni karar açabilir, bekleyen kararları oylayabilir ve tüm kararların durumunu inceleyebilir. Moderatör panelinde ise oylamalar kapatılabilir, resmi PDF tutanak alınabilir ve departman ilerlemeleri takip edilebilir.
         </div>
       </div>
     </div>
@@ -315,7 +375,7 @@
     let memberAllDecisions = [];
     let memberVotedIds = new Set();
     let memberArchiveFilter = 'open';
-    let adminCache = { decisions: [], members: [], participations: [], ballots: [] };
+    let adminCache = { decisions: [], members: [], participations: [], ballots: [], openBallots: [] };
 
     async function hashPin(pin) {
       const data = new TextEncoder().encode(pin + '_carsibasi_salt');
@@ -323,12 +383,28 @@
       return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
 
+    function formatChoiceLabel(choice) {
+      if (choice === 'kabul') return 'Kabul';
+      if (choice === 'ret') return 'Ret';
+      return 'Çekimser';
+    }
+
+    function populateAssigneeSelects() {
+      const optionsHtml = '<option value="">Sorumlu Kişi seçin...</option>' +
+        allMembers.map(m => `<option value="${m.name}">${m.name} (${m.role})</option>`).join('');
+      const mSelect = document.getElementById('md-assignee');
+      const aSelect = document.getElementById('d-assignee');
+      if (mSelect) mSelect.innerHTML = optionsHtml;
+      if (aSelect) aSelect.innerHTML = optionsHtml;
+    }
+
     async function init() {
-      const { data } = await db.from('members').select('*').order('name', { ascending: true });
+      const { data } = await db.from('members').select('*').order('created_at', { ascending: true });
       allMembers = data || [];
       const select = document.getElementById('member-select');
       select.innerHTML = '<option value="">Listeden adınızı seçin...</option>' +
         allMembers.map(m => `<option value="${m.id}">${m.name} (${m.role})</option>`).join('');
+      populateAssigneeSelects();
     }
 
     function toggleHowToModal(show) {
@@ -463,6 +539,7 @@
       box.innerHTML = list.map(d => {
         const hasVoted = memberVotedIds.has(d.id);
         const isClosed = d.status === 'closed';
+        const isOpenVote = d.vote_mode === 'open';
         const statusBadge = isClosed
           ? '<span class="text-[10px] font-semibold bg-[#1D1D1F] text-white px-2.5 py-0.5 rounded-full">Sonuçlandı / Kapalı</span>'
           : hasVoted
@@ -475,13 +552,21 @@
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="text-[11px] font-semibold text-[#1D1D1F] bg-white px-2.5 py-0.5 rounded-full">${d.code}</span>
                 ${statusBadge}
+                <span class="text-[10px] font-medium ${isOpenVote ? 'bg-amber-50 text-amber-800' : 'bg-white text-[#6E6E73]'} px-2.5 py-0.5 rounded-full">
+                  ${isOpenVote ? 'Açık Oylama' : 'Gizli Oylama'}
+                </span>
                 ${d.department ? `<span class="text-[11px] text-[#6E6E73]">• ${d.department}</span>` : ''}
               </div>
               <span class="text-[11px] font-medium text-brand-navy">${d.exec_status || 'Başlamadı'} (${d.progress || 0}%)</span>
             </div>
             <div class="font-semibold text-sm text-[#1D1D1F]">${d.title}</div>
             ${d.description ? `<p class="text-xs text-[#6E6E73] leading-relaxed">${d.description}</p>` : ''}
-            ${d.exec_note ? `<div class="text-[11px] text-[#86868B] pt-1">Not: ${d.exec_note}</div>` : ''}
+            <div class="text-[11px] text-[#86868B] flex flex-wrap gap-3 pt-0.5">
+              ${d.assignee ? `<span>Sorumlu: <strong class="text-[#1D1D1F]">${d.assignee}</strong></span>` : ''}
+              ${d.due_date ? `<span>Hedef: <strong class="text-[#1D1D1F]">${d.due_date}</strong></span>` : ''}
+              <span>Açan: ${d.created_by_name || 'Anonim'}</span>
+            </div>
+            ${d.exec_note ? `<div class="text-[11px] text-[#86868B]">Not: ${d.exec_note}</div>` : ''}
           </div>
         `;
       }).join('');
@@ -496,42 +581,81 @@
           <div class="bg-white rounded-3xl p-8 text-center shadow-apple border border-black/[0.04] space-y-2">
             <div class="w-11 h-11 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto text-lg">✓</div>
             <h3 class="text-base font-semibold text-[#1D1D1F]">Bekleyen Oylamanız Bulunmuyor</h3>
-            <p class="text-xs text-[#86868B] max-w-md mx-auto">Size ait bekleyen tüm oylamalar tamamlandı. Aşağıdaki bölümden oylanmakta olan, oylanmış veya sonuçlanmış kurul kararlarını inceleyebilirsiniz.</p>
+            <p class="text-xs text-[#86868B] max-w-md mx-auto">Size ait bekleyen tüm oylamalar tamamlandı. Yukarıdan yeni karar açabilir veya aşağıdaki listeden kararları inceleyebilirsiniz.</p>
           </div>`;
         return;
       }
 
       const d = pendingDecisions[0];
+      const isOpenVote = d.vote_mode === 'open';
       container.innerHTML = `
         <div class="bg-white rounded-3xl p-7 md:p-8 shadow-apple-lg border border-black/[0.04] space-y-6">
           <div class="space-y-3">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="text-[11px] font-semibold bg-[#F5F5F7] text-[#1D1D1F] px-3 py-1 rounded-full">${d.code}</span>
-              ${d.department ? `<span class="text-[11px] font-medium bg-brand-goldLight text-brand-navy px-3 py-1 rounded-full">${d.department}</span>` : ''}
+              <span class="text-[11px] font-semibold ${isOpenVote ? 'bg-amber-50 text-amber-800' : 'bg-brand-goldLight text-brand-navy'} px-3 py-1 rounded-full">
+                ${isOpenVote ? 'Açık Oylama (İsimli)' : 'Gizli Oylama (Anonim)'}
+              </span>
+              ${d.department ? `<span class="text-[11px] font-medium bg-[#F5F5F7] text-[#6E6E73] px-3 py-1 rounded-full">${d.department}</span>` : ''}
             </div>
             <h3 class="text-xl md:text-2xl font-semibold text-[#1D1D1F] tracking-tight">${d.title}</h3>
             <p class="text-[#6E6E73] text-sm leading-relaxed">${d.description || ''}</p>
           </div>
           <div class="bg-[#F5F5F7] text-[#6E6E73] text-xs p-4 rounded-2xl leading-relaxed">
-            <strong class="text-[#1D1D1F]">Gizlilik Güvencesi:</strong> Oy kullandığınız bilgisi kaydedilir, ancak seçiminiz isminizle eşleştirilmeden gizli sandığa aktarılır.
+            ${isOpenVote
+              ? '<strong class="text-[#1D1D1F]">Açık Oylama:</strong> Bu kararda oy tercihiniz adınızla birlikte kaydedilir.'
+              : '<strong class="text-[#1D1D1F]">Gizlilik Güvencesi:</strong> Oy kullandığınız bilgisi kaydedilir, ancak seçiminiz isminizle eşleştirilmeden gizli sandığa aktarılır.'}
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-            <button onclick="castVote('${d.id}', 'kabul')" class="bg-brand-navy hover:bg-emerald-700 text-white font-medium py-4 rounded-2xl text-sm transition">Kabul</button>
-            <button onclick="castVote('${d.id}', 'ret')" class="bg-brand-burgundy hover:bg-brand-burgundyHover text-white font-medium py-4 rounded-2xl text-sm transition">Ret</button>
-            <button onclick="castVote('${d.id}', 'cekimser')" class="bg-[#F5F5F7] hover:bg-[#E8E8ED] text-[#1D1D1F] font-medium py-4 rounded-2xl text-sm transition">Çekimser</button>
+            <button onclick="castVote('${d.id}', 'kabul', '${d.vote_mode || 'anonymous'}')" class="bg-brand-navy hover:bg-emerald-700 text-white font-medium py-4 rounded-2xl text-sm transition">Kabul</button>
+            <button onclick="castVote('${d.id}', 'ret', '${d.vote_mode || 'anonymous'}')" class="bg-brand-burgundy hover:bg-brand-burgundyHover text-white font-medium py-4 rounded-2xl text-sm transition">Ret</button>
+            <button onclick="castVote('${d.id}', 'cekimser', '${d.vote_mode || 'anonymous'}')" class="bg-[#F5F5F7] hover:bg-[#E8E8ED] text-[#1D1D1F] font-medium py-4 rounded-2xl text-sm transition">Çekimser</button>
           </div>
         </div>`;
     }
 
-    async function castVote(decisionId, choice) {
+    async function castVote(decisionId, choice, voteMode) {
       const { error } = await db.from('vote_participation').insert({ decision_id: decisionId, member_id: currentMember.id });
       if (error) { alert('Bu kararda zaten oy kullandınız.'); return; }
-      await db.from('secret_ballots').insert({ decision_id: decisionId, choice: choice });
+
+      if (voteMode === 'open') {
+        await db.from('open_ballots').insert({
+          decision_id: decisionId,
+          member_id: currentMember.id,
+          member_name: currentMember.name,
+          choice: choice
+        });
+      } else {
+        await db.from('secret_ballots').insert({ decision_id: decisionId, choice: choice });
+      }
+
       pendingDecisions.shift();
       memberVotedIds.add(decisionId);
       renderNextCard();
       renderMemberArchive();
     }
+
+    document.getElementById('member-new-decision-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const creatorMode = document.getElementById('md-creator-anon').value;
+      const creatorName = creatorMode === 'anonymous'
+        ? 'Anonim'
+        : (currentMember ? currentMember.name : 'Kurul Üyesi');
+
+      await db.from('decisions').insert({
+        code: document.getElementById('md-code').value.trim(),
+        title: document.getElementById('md-title').value.trim(),
+        description: document.getElementById('md-desc').value.trim(),
+        department: document.getElementById('md-dept').value.trim(),
+        assignee: document.getElementById('md-assignee').value,
+        due_date: document.getElementById('md-due').value,
+        vote_mode: document.getElementById('md-mode').value,
+        created_by_name: creatorName
+      });
+      e.target.reset();
+      await loadMemberDecisions();
+      alert('Karar oylamaya açıldı.');
+    });
 
     function handleAdminLogin() {
       const pin = document.getElementById('admin-pin').value.trim();
@@ -554,27 +678,41 @@
       const { data: members } = await db.from('members').select('*').order('created_at', { ascending: true });
       const { data: participations } = await db.from('vote_participation').select('*');
       const { data: ballots } = await db.from('secret_ballots').select('*');
+      const { data: openBallots } = await db.from('open_ballots').select('*');
 
       adminCache = {
         decisions: decisions || [],
         members: members || [],
         participations: participations || [],
-        ballots: ballots || []
+        ballots: ballots || [],
+        openBallots: openBallots || []
       };
 
       const dList = document.getElementById('admin-decisions-list');
       dList.innerHTML = adminCache.decisions.length === 0
         ? '<p class="text-sm text-[#86868B] px-1">Henüz karar eklenmedi.</p>'
         : adminCache.decisions.map(d => {
-            const dBallots = adminCache.ballots.filter(b => b.decision_id === d.id);
-            const kabul = dBallots.filter(b => b.choice === 'kabul').length;
-            const ret = dBallots.filter(b => b.choice === 'ret').length;
-            const cekimser = dBallots.filter(b => b.choice === 'cekimser').length;
+            const isOpenVote = d.vote_mode === 'open';
+            const dOpenBallots = adminCache.openBallots.filter(b => b.decision_id === d.id);
+            const dSecretBallots = adminCache.ballots.filter(b => b.decision_id === d.id);
+            const sourceBallots = isOpenVote ? dOpenBallots : dSecretBallots;
+
+            const kabul = sourceBallots.filter(b => b.choice === 'kabul').length;
+            const ret = sourceBallots.filter(b => b.choice === 'ret').length;
+            const cekimser = sourceBallots.filter(b => b.choice === 'cekimser').length;
+
             const dParts = adminCache.participations.filter(p => p.decision_id === d.id).map(p => p.member_id);
             const voterNames = adminCache.members.filter(m => dParts.includes(m.id)).map(m => m.name);
             const isClosed = d.status === 'closed';
             const totalMembers = adminCache.members.length;
             const rate = totalMembers ? Math.round((voterNames.length / totalMembers) * 100) : 0;
+
+            const openDetailsHtml = isOpenVote
+              ? `<div class="text-xs bg-[#F9F5EC] text-[#5C492B] rounded-2xl p-3.5 space-y-1">
+                   <div class="font-semibold">Açık Oylama Tercihleri:</div>
+                   <div>${dOpenBallots.length ? dOpenBallots.map(b => `${b.member_name}: <strong>${formatChoiceLabel(b.choice)}</strong>`).join(' • ') : 'Henüz açık oy kaydı yok'}</div>
+                 </div>`
+              : '';
 
             return `
               <div class="bg-white rounded-3xl p-6 shadow-apple border border-black/[0.04] space-y-5">
@@ -585,10 +723,14 @@
                       <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full ${isClosed ? 'bg-[#1D1D1F] text-white' : 'bg-emerald-50 text-emerald-700'}">
                         ${isClosed ? 'Oylama Kapalı' : 'Oylama Açık'}
                       </span>
-                      ${d.department ? `<span class="text-[11px] font-medium bg-brand-goldLight text-brand-navy px-2.5 py-0.5 rounded-full">${d.department}</span>` : ''}
+                      <span class="text-[11px] font-medium ${isOpenVote ? 'bg-amber-50 text-amber-800' : 'bg-brand-goldLight text-brand-navy'} px-2.5 py-0.5 rounded-full">
+                        ${isOpenVote ? 'Açık Oylama' : 'Gizli Oylama'}
+                      </span>
+                      ${d.department ? `<span class="text-[11px] font-medium bg-[#F5F5F7] text-[#1D1D1F] px-2.5 py-0.5 rounded-full">${d.department}</span>` : ''}
                     </div>
                     <h3 class="font-semibold text-lg text-[#1D1D1F]">${d.title}</h3>
                     <p class="text-xs text-[#86868B] leading-relaxed">${d.description || ''}</p>
+                    <div class="text-[11px] text-[#86868B]">Açan: ${d.created_by_name || 'Anonim'}</div>
                   </div>
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <button onclick="toggleVotingStatus('${d.id}', '${isClosed ? 'active' : 'closed'}')" class="text-xs font-medium px-3 py-1.5 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] text-[#1D1D1F] transition">
@@ -606,6 +748,8 @@
                   <div class="bg-[#F5F5F7] rounded-2xl p-3.5"><div class="text-xl font-semibold text-brand-burgundy">${ret}</div><div class="text-[11px] text-[#86868B] mt-0.5">Ret</div></div>
                   <div class="bg-[#F5F5F7] rounded-2xl p-3.5"><div class="text-xl font-semibold text-[#86868B]">${cekimser}</div><div class="text-[11px] text-[#86868B] mt-0.5">Çekimser</div></div>
                 </div>
+
+                ${openDetailsHtml}
 
                 <div class="space-y-1.5">
                   <div class="text-xs text-[#86868B] flex items-center justify-between">
@@ -676,13 +820,21 @@
     function exportPDF(id) {
       const d = adminCache.decisions.find(x => x.id === id);
       if (!d) return;
-      const dBallots = adminCache.ballots.filter(b => b.decision_id === d.id);
-      const kabul = dBallots.filter(b => b.choice === 'kabul').length;
-      const ret = dBallots.filter(b => b.choice === 'ret').length;
-      const cekimser = dBallots.filter(b => b.choice === 'cekimser').length;
+      const isOpenVote = d.vote_mode === 'open';
+      const dOpenBallots = adminCache.openBallots.filter(b => b.decision_id === d.id);
+      const dSecretBallots = adminCache.ballots.filter(b => b.decision_id === d.id);
+      const sourceBallots = isOpenVote ? dOpenBallots : dSecretBallots;
+
+      const kabul = sourceBallots.filter(b => b.choice === 'kabul').length;
+      const ret = sourceBallots.filter(b => b.choice === 'ret').length;
+      const cekimser = sourceBallots.filter(b => b.choice === 'cekimser').length;
       const dParts = adminCache.participations.filter(p => p.decision_id === d.id).map(p => p.member_id);
       const voterNames = adminCache.members.filter(m => dParts.includes(m.id)).map(m => m.name);
       const today = new Date().toLocaleDateString('tr-TR');
+
+      const voteNoteHtml = isOpenVote
+        ? `<p style="font-size: 12px; color: #48484A; margin-bottom: 24px;"><strong>Açık Oylama Dağılımı:</strong> ${dOpenBallots.length ? dOpenBallots.map(b => `${b.member_name} (${formatChoiceLabel(b.choice)})`).join(', ') : 'Henüz açık oy kaydı yok'}</p>`
+        : `<p style="font-size: 12px; color: #6E6E73; margin-bottom: 24px;"><strong>Oylamaya Katılan Üyeler:</strong> ${voterNames.length ? voterNames.join(', ') : 'Henüz katılım yok'}<br/><em>* Gizli oylama gereği bireysel oy tercihleri kimliklerden bağımsız olarak kaydedilmiştir.</em></p>`;
 
       const printArea = document.getElementById('pdf-print-area');
       printArea.innerHTML = `
@@ -691,7 +843,7 @@
             <div>
               <div style="font-size: 11px; color: #9C7624; font-weight: 600; letter-spacing: 0.06em;">PM TAILOR MADE CONSULTING</div>
               <div style="font-size: 18px; font-weight: 700; color: #12233E; margin-top: 2px;">PM AI & KNOWLEDGE OS</div>
-              <div style="font-size: 12px; color: #6E6E73;">Kurumsal Yönetim ve Gizli Oylama • Resmi Karar Tutanağı</div>
+              <div style="font-size: 12px; color: #6E6E73;">Kurumsal Yönetim ve Oylama • Resmi Karar Tutanağı</div>
             </div>
             <div style="text-align: right; font-size: 12px; color: #6E6E73;">
               <div><strong>Karar No:</strong> ${d.code}</div>
@@ -702,7 +854,7 @@
           <h2 style="font-size: 18px; font-weight: 600; margin-bottom: 6px;">${d.title}</h2>
           <p style="font-size: 13px; color: #48484A; margin-bottom: 24px;">${d.description || '-'}</p>
 
-          <h3 style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #12233E; border-bottom: 1px solid #E5E5EA; padding-bottom: 6px; margin-bottom: 12px;">1. Gizli Oylama Sonuçları (${d.status === 'closed' ? 'Oylama Kapandı' : 'Oylama Açık'})</h3>
+          <h3 style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #12233E; border-bottom: 1px solid #E5E5EA; padding-bottom: 6px; margin-bottom: 12px;">1. ${isOpenVote ? 'Açık Oylama' : 'Gizli Oylama'} Sonuçları (${d.status === 'closed' ? 'Oylama Kapandı' : 'Oylama Açık'})</h3>
           <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 13px;">
             <tr>
               <td style="border: 1px solid #E5E5EA; padding: 10px; text-align: center;"><strong>Kabul</strong><br/><span style="font-size: 20px; color: #12233E;">${kabul}</span></td>
@@ -711,7 +863,7 @@
               <td style="border: 1px solid #E5E5EA; padding: 10px; text-align: center;"><strong>Katılım</strong><br/><span style="font-size: 20px;">${voterNames.length} / ${adminCache.members.length}</span></td>
             </tr>
           </table>
-          <p style="font-size: 12px; color: #6E6E73; margin-bottom: 24px;"><strong>Oylamaya Katılan Üyeler:</strong> ${voterNames.length ? voterNames.join(', ') : 'Henüz katılım yok'}<br/><em>* Gizli oylama gereği bireysel oy tercihleri kimliklerden bağımsız olarak kaydedilmiştir.</em></p>
+          ${voteNoteHtml}
 
           <h3 style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #12233E; border-bottom: 1px solid #E5E5EA; padding-bottom: 6px; margin-bottom: 12px;">2. Departman ve Uygulama Takibi</h3>
           <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
@@ -730,13 +882,18 @@
 
     document.getElementById('new-decision-form').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const creatorMode = document.getElementById('d-creator-anon').value;
+      const creatorName = creatorMode === 'anonymous' ? 'Anonim' : 'Moderatör';
+
       await db.from('decisions').insert({
-        code: document.getElementById('d-code').value,
-        title: document.getElementById('d-title').value,
-        description: document.getElementById('d-desc').value,
-        department: document.getElementById('d-dept').value,
+        code: document.getElementById('d-code').value.trim(),
+        title: document.getElementById('d-title').value.trim(),
+        description: document.getElementById('d-desc').value.trim(),
+        department: document.getElementById('d-dept').value.trim(),
         assignee: document.getElementById('d-assignee').value,
-        due_date: document.getElementById('d-due').value
+        due_date: document.getElementById('d-due').value,
+        vote_mode: document.getElementById('d-mode').value,
+        created_by_name: creatorName
       });
       e.target.reset();
       loadAdminView();
