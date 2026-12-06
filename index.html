@@ -74,19 +74,9 @@
     <section id="login-view" class="space-y-8">
       <div class="bg-white rounded-3xl p-7 md:p-10 shadow-apple border border-black/[0.04] space-y-6">
         <div class="text-center space-y-2">
-          <div class="flex flex-col items-center justify-center gap-3">
-            <div class="w-16 h-16 rounded-full overflow-hidden flex items-center justify-center bg-[#FBFBFD] border border-brand-gold/30 shadow-sm">
-              <img
-                src="./carsibasi-logo.png.jpg"
-                alt="Çarşıbaşı"
-                onerror="this.parentElement.style.display='none';"
-                class="w-full h-full object-cover scale-[1.45] translate-y-2.5"
-              />
-            </div>
-            <h1 class="font-serif text-5xl sm:text-6xl font-bold tracking-tight text-[#1D1D1F] leading-none">
-              Çarşıbaşı
-            </h1>
-          </div>
+          <h1 class="font-serif text-5xl sm:text-6xl font-bold tracking-tight text-[#1D1D1F] leading-none">
+            Çarşıbaşı
+          </h1>
           <p class="text-sm md:text-base font-medium text-[#6E6E73] pt-1">
             Kurumsal Yönetim ve Gizli Oylama
           </p>
@@ -170,24 +160,29 @@
           <p class="text-[11px] text-[#86868B] mt-1">Karar türüne göre anonim sandık veya isimli oylama yapılır.</p>
         </div>
         <div class="bg-white rounded-2xl p-4 shadow-apple border border-black/[0.03]">
-          <div class="text-xs font-semibold text-brand-navy">3. Karar & Arşiv</div>
-          <p class="text-[11px] text-[#86868B] mt-1">Kurul üyeleri yeni karar açabilir ve tüm kararları inceleyebilir.</p>
+          <div class="text-xs font-semibold text-brand-navy">3. Karar & Aksiyon</div>
+          <p class="text-[11px] text-[#86868B] mt-1">Karar açın, oylayın ve departman ilerlemelerini izleyin.</p>
         </div>
       </div>
     </section>
 
     <!-- 2. ÜYE EKRANI -->
     <section id="member-view" class="hidden space-y-6 max-w-2xl mx-auto">
-      <div class="bg-white rounded-3xl p-6 shadow-apple border border-black/[0.04] flex items-center justify-between gap-3">
-        <div>
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-brand-goldDark">Hoş Geldiniz</p>
-          <h2 id="member-name" class="text-xl font-semibold text-[#1D1D1F] mt-0.5"></h2>
-          <p id="member-role" class="text-xs text-[#86868B]"></p>
+      <div class="bg-white rounded-3xl p-6 shadow-apple border border-black/[0.04] space-y-4">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-brand-goldDark">Hoş Geldiniz</p>
+            <h2 id="member-name" class="text-xl font-semibold text-[#1D1D1F] mt-0.5"></h2>
+            <p id="member-role" class="text-xs text-[#86868B]"></p>
+          </div>
+          <span id="pending-count" class="bg-brand-goldLight text-brand-navy text-xs font-semibold px-3.5 py-1.5 rounded-full shrink-0"></span>
         </div>
-        <span id="pending-count" class="bg-brand-goldLight text-brand-navy text-xs font-semibold px-3.5 py-1.5 rounded-full shrink-0"></span>
+
+        <!-- Üye Aksiyon Özeti -->
+        <div id="member-summary-strip" class="grid grid-cols-3 gap-2.5 pt-1 text-center"></div>
       </div>
 
-      <!-- Aktif Bekleyen Oylama Kartı -->
+      <!-- Aktif Bekleyen Oylama Kartı veya Aksiyon Özeti -->
       <div id="vote-card-container"></div>
 
       <!-- Kurul Üyesi Yeni Karar Oluşturma -->
@@ -302,8 +297,22 @@
         </form>
       </div>
 
+      <!-- Seçmeli PDF Tutanak Araç Çubuğu + Karar Listesi -->
       <div class="space-y-4">
-        <h2 class="text-sm font-semibold text-[#86868B] uppercase tracking-wider px-1">Kararlar, PDF Tutanak ve Sandık Sonuçları</h2>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
+          <div>
+            <h2 class="text-sm font-semibold text-[#86868B] uppercase tracking-wider">Kararlar, Seçmeli PDF ve Sandık Sonuçları</h2>
+            <p id="selected-pdf-count" class="text-xs text-[#6E6E73] mt-0.5">0 karar seçili</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" onclick="toggleSelectAllDecisions()" class="text-xs font-medium bg-[#F5F5F7] hover:bg-[#E8E8ED] text-[#1D1D1F] px-3.5 py-2 rounded-full transition">
+              Tümünü Seç / Kaldır
+            </button>
+            <button type="button" onclick="exportSelectedPDF()" class="text-xs font-medium bg-brand-navy hover:bg-brand-navyHover text-white px-4 py-2 rounded-full transition">
+              Seçilenleri PDF Yap
+            </button>
+          </div>
+        </div>
         <div id="admin-decisions-list" class="space-y-5"></div>
       </div>
 
@@ -352,8 +361,8 @@
           Karar açılırken oylama türünü (Gizli / Açık) ve kararı açan kişinin görünürlüğünü (İsimli / Anonim) seçebilirsiniz.
         </div>
         <div class="bg-[#F5F5F7] rounded-2xl p-4">
-          <div class="font-semibold text-[#1D1D1F] mb-1">3. Karar Açma, Arşiv, PDF Tutanak ve Departman Takibi</div>
-          Kurul üyeleri yeni karar açabilir, bekleyen kararları oylayabilir ve tüm kararların durumunu inceleyebilir. Moderatör panelinde ise oylamalar kapatılabilir, resmi PDF tutanak alınabilir ve departman ilerlemeleri takip edilebilir.
+          <div class="font-semibold text-[#1D1D1F] mb-1">3. Karar Açma, Seçmeli PDF Tutanak ve Departman Takibi</div>
+          Kurul üyeleri yeni karar açabilir, bekleyen kararları oylayabilir ve tüm kararların durumunu inceleyebilir. Moderatör panelinde ise kararları seçip toplu veya tekil PDF tutanak alabilir, oylamaları kapatabilir ve departman ilerlemelerini takip edebilirsiniz.
         </div>
       </div>
     </div>
@@ -375,6 +384,7 @@
     let memberAllDecisions = [];
     let memberVotedIds = new Set();
     let memberArchiveFilter = 'open';
+    let selectedDecisionIds = new Set();
     let adminCache = { decisions: [], members: [], participations: [], ballots: [], openBallots: [] };
 
     async function hashPin(pin) {
@@ -387,6 +397,22 @@
       if (choice === 'kabul') return 'Kabul';
       if (choice === 'ret') return 'Ret';
       return 'Çekimser';
+    }
+
+    function getDecisionOutcomeBadge(kabul, ret, cekimser, isClosed) {
+      if (kabul === 0 && ret === 0 && cekimser === 0) {
+        return {
+          label: isClosed ? 'Oysuz Kapandı' : 'Oylar Bekleniyor',
+          cls: 'bg-[#F5F5F7] text-[#6E6E73]'
+        };
+      }
+      if (kabul > ret && kabul >= cekimser) {
+        return { label: 'Kabul Edildi', cls: 'bg-emerald-50 text-emerald-700' };
+      }
+      if (ret > kabul && ret >= cekimser) {
+        return { label: 'Reddedildi', cls: 'bg-rose-50 text-rose-700' };
+      }
+      return { label: 'Çekimser / Eşit', cls: 'bg-amber-50 text-amber-800' };
     }
 
     function populateAssigneeSelects() {
@@ -501,8 +527,29 @@
 
       const activeAsc = [...memberAllDecisions].reverse().filter(d => d.status === 'active');
       pendingDecisions = activeAsc.filter(d => !memberVotedIds.has(d.id));
+      renderMemberSummary();
       renderNextCard();
       renderMemberArchive();
+    }
+
+    function renderMemberSummary() {
+      const openCount = memberAllDecisions.filter(d => d.status === 'active').length;
+      const votedCount = memberVotedIds.size;
+      const pendingCount = pendingDecisions.length;
+      document.getElementById('member-summary-strip').innerHTML = `
+        <div class="bg-[#F5F5F7] rounded-2xl p-3">
+          <div class="text-base font-bold text-brand-navy">${pendingCount}</div>
+          <div class="text-[11px] text-[#86868B]">Bekleyen Oy</div>
+        </div>
+        <div class="bg-[#F5F5F7] rounded-2xl p-3">
+          <div class="text-base font-bold text-[#1D1D1F]">${votedCount}</div>
+          <div class="text-[11px] text-[#86868B]">Oyladığım Karar</div>
+        </div>
+        <div class="bg-[#F5F5F7] rounded-2xl p-3">
+          <div class="text-base font-bold text-brand-goldDark">${openCount}</div>
+          <div class="text-[11px] text-[#86868B]">Açık Gündem</div>
+        </div>
+      `;
     }
 
     function setMemberArchiveFilter(filter) {
@@ -577,11 +624,25 @@
       document.getElementById('pending-count').innerText = `${pendingDecisions.length} Bekleyen Oylama`;
 
       if (pendingDecisions.length === 0) {
+        const activeItems = memberAllDecisions.filter(d => d.status === 'active').slice(0, 3);
+        const activeListHtml = activeItems.length
+          ? `<div class="text-left space-y-2 pt-3 border-t border-black/[0.05]">
+               <div class="text-[11px] font-semibold uppercase tracking-wider text-[#86868B]">Açık Kurul Gündemi</div>
+               ${activeItems.map(item => `
+                 <div class="flex items-center justify-between text-xs bg-[#F5F5F7] rounded-xl px-3.5 py-2.5">
+                   <span class="font-medium text-[#1D1D1F]">${item.code} • ${item.title}</span>
+                   <span class="text-[11px] font-semibold text-brand-navy">${item.exec_status || 'Başlamadı'}</span>
+                 </div>
+               `).join('')}
+             </div>`
+          : '';
+
         container.innerHTML = `
-          <div class="bg-white rounded-3xl p-8 text-center shadow-apple border border-black/[0.04] space-y-2">
+          <div class="bg-white rounded-3xl p-7 shadow-apple border border-black/[0.04] text-center space-y-3">
             <div class="w-11 h-11 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto text-lg">✓</div>
             <h3 class="text-base font-semibold text-[#1D1D1F]">Bekleyen Oylamanız Bulunmuyor</h3>
-            <p class="text-xs text-[#86868B] max-w-md mx-auto">Size ait bekleyen tüm oylamalar tamamlandı. Yukarıdan yeni karar açabilir veya aşağıdaki listeden kararları inceleyebilirsiniz.</p>
+            <p class="text-xs text-[#86868B] max-w-md mx-auto">Size ait bekleyen oylama kalmadı. Yeni karar açabilir veya aşağıdaki karar arşivinden süreçleri takip edebilirsiniz.</p>
+            ${activeListHtml}
           </div>`;
         return;
       }
@@ -631,6 +692,7 @@
 
       pendingDecisions.shift();
       memberVotedIds.add(decisionId);
+      renderMemberSummary();
       renderNextCard();
       renderMemberArchive();
     }
@@ -673,21 +735,28 @@
       loadAdminView();
     }
 
-    async function loadAdminView() {
-      const { data: decisions } = await db.from('decisions').select('*').order('created_at', { ascending: false });
-      const { data: members } = await db.from('members').select('*').order('created_at', { ascending: true });
-      const { data: participations } = await db.from('vote_participation').select('*');
-      const { data: ballots } = await db.from('secret_ballots').select('*');
-      const { data: openBallots } = await db.from('open_ballots').select('*');
+    function updateSelectedPdfCount() {
+      const el = document.getElementById('selected-pdf-count');
+      if (el) el.innerText = `${selectedDecisionIds.size} karar seçili`;
+    }
 
-      adminCache = {
-        decisions: decisions || [],
-        members: members || [],
-        participations: participations || [],
-        ballots: ballots || [],
-        openBallots: openBallots || []
-      };
+    function toggleDecisionSelection(id, checked) {
+      if (checked) selectedDecisionIds.add(id);
+      else selectedDecisionIds.delete(id);
+      updateSelectedPdfCount();
+    }
 
+    function toggleSelectAllDecisions() {
+      if (selectedDecisionIds.size === adminCache.decisions.length && adminCache.decisions.length > 0) {
+        selectedDecisionIds.clear();
+      } else {
+        selectedDecisionIds = new Set(adminCache.decisions.map(d => d.id));
+      }
+      renderAdminDecisionsList();
+    }
+
+    function renderAdminDecisionsList() {
+      updateSelectedPdfCount();
       const dList = document.getElementById('admin-decisions-list');
       dList.innerHTML = adminCache.decisions.length === 0
         ? '<p class="text-sm text-[#86868B] px-1">Henüz karar eklenmedi.</p>'
@@ -706,6 +775,8 @@
             const isClosed = d.status === 'closed';
             const totalMembers = adminCache.members.length;
             const rate = totalMembers ? Math.round((voterNames.length / totalMembers) * 100) : 0;
+            const outcome = getDecisionOutcomeBadge(kabul, ret, cekimser, isClosed);
+            const isChecked = selectedDecisionIds.has(d.id);
 
             const openDetailsHtml = isOpenVote
               ? `<div class="text-xs bg-[#F9F5EC] text-[#5C492B] rounded-2xl p-3.5 space-y-1">
@@ -715,28 +786,38 @@
               : '';
 
             return `
-              <div class="bg-white rounded-3xl p-6 shadow-apple border border-black/[0.04] space-y-5">
+              <div class="bg-white rounded-3xl p-6 shadow-apple border ${isChecked ? 'border-brand-navy/30' : 'border-black/[0.04]'} space-y-5 transition">
                 <div class="flex flex-wrap items-start justify-between gap-3">
-                  <div class="space-y-1.5">
-                    <div class="flex items-center gap-2 flex-wrap">
-                      <span class="text-[11px] font-semibold bg-[#F5F5F7] text-[#1D1D1F] px-2.5 py-0.5 rounded-full">${d.code}</span>
-                      <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full ${isClosed ? 'bg-[#1D1D1F] text-white' : 'bg-emerald-50 text-emerald-700'}">
-                        ${isClosed ? 'Oylama Kapalı' : 'Oylama Açık'}
-                      </span>
-                      <span class="text-[11px] font-medium ${isOpenVote ? 'bg-amber-50 text-amber-800' : 'bg-brand-goldLight text-brand-navy'} px-2.5 py-0.5 rounded-full">
-                        ${isOpenVote ? 'Açık Oylama' : 'Gizli Oylama'}
-                      </span>
-                      ${d.department ? `<span class="text-[11px] font-medium bg-[#F5F5F7] text-[#1D1D1F] px-2.5 py-0.5 rounded-full">${d.department}</span>` : ''}
+                  <div class="flex items-start gap-3">
+                    <input
+                      type="checkbox"
+                      ${isChecked ? 'checked' : ''}
+                      onchange="toggleDecisionSelection('${d.id}', this.checked)"
+                      title="PDF tutanağa dahil et"
+                      class="mt-1 w-4 h-4 rounded accent-[#12233E] cursor-pointer"
+                    />
+                    <div class="space-y-1.5">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-[11px] font-semibold bg-[#F5F5F7] text-[#1D1D1F] px-2.5 py-0.5 rounded-full">${d.code}</span>
+                        <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${outcome.cls}">${outcome.label}</span>
+                        <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full ${isClosed ? 'bg-[#1D1D1F] text-white' : 'bg-emerald-50 text-emerald-700'}">
+                          ${isClosed ? 'Oylama Kapalı' : 'Oylama Açık'}
+                        </span>
+                        <span class="text-[11px] font-medium ${isOpenVote ? 'bg-amber-50 text-amber-800' : 'bg-brand-goldLight text-brand-navy'} px-2.5 py-0.5 rounded-full">
+                          ${isOpenVote ? 'Açık Oylama' : 'Gizli Oylama'}
+                        </span>
+                        ${d.department ? `<span class="text-[11px] font-medium bg-[#F5F5F7] text-[#1D1D1F] px-2.5 py-0.5 rounded-full">${d.department}</span>` : ''}
+                      </div>
+                      <h3 class="font-semibold text-lg text-[#1D1D1F]">${d.title}</h3>
+                      <p class="text-xs text-[#86868B] leading-relaxed">${d.description || ''}</p>
+                      <div class="text-[11px] text-[#86868B]">Açan: ${d.created_by_name || 'Anonim'}</div>
                     </div>
-                    <h3 class="font-semibold text-lg text-[#1D1D1F]">${d.title}</h3>
-                    <p class="text-xs text-[#86868B] leading-relaxed">${d.description || ''}</p>
-                    <div class="text-[11px] text-[#86868B]">Açan: ${d.created_by_name || 'Anonim'}</div>
                   </div>
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <button onclick="toggleVotingStatus('${d.id}', '${isClosed ? 'active' : 'closed'}')" class="text-xs font-medium px-3 py-1.5 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] text-[#1D1D1F] transition">
                       ${isClosed ? 'Tekrar Aç' : 'Oylamayı Kapat'}
                     </button>
-                    <button onclick="exportPDF('${d.id}')" class="text-xs font-medium bg-brand-navy hover:bg-brand-navyHover text-white px-3.5 py-1.5 rounded-full transition">
+                    <button onclick="exportPDF([ '${d.id}' ])" class="text-xs font-medium bg-brand-navy hover:bg-brand-navyHover text-white px-3.5 py-1.5 rounded-full transition">
                       PDF Tutanak
                     </button>
                     <button onclick="deleteDecision('${d.id}')" class="text-xs text-[#86868B] hover:text-rose-600 px-2 py-1.5 transition">Sil</button>
@@ -785,6 +866,24 @@
                 </div>
               </div>`;
           }).join('');
+    }
+
+    async function loadAdminView() {
+      const { data: decisions } = await db.from('decisions').select('*').order('created_at', { ascending: false });
+      const { data: members } = await db.from('members').select('*').order('created_at', { ascending: true });
+      const { data: participations } = await db.from('vote_participation').select('*');
+      const { data: ballots } = await db.from('secret_ballots').select('*');
+      const { data: openBallots } = await db.from('open_ballots').select('*');
+
+      adminCache = {
+        decisions: decisions || [],
+        members: members || [],
+        participations: participations || [],
+        ballots: ballots || [],
+        openBallots: openBallots || []
+      };
+
+      renderAdminDecisionsList();
 
       const mList = document.getElementById('admin-members-list');
       mList.innerHTML = adminCache.members.map(m => `
@@ -817,24 +916,68 @@
       loadAdminView();
     }
 
-    function exportPDF(id) {
-      const d = adminCache.decisions.find(x => x.id === id);
-      if (!d) return;
-      const isOpenVote = d.vote_mode === 'open';
-      const dOpenBallots = adminCache.openBallots.filter(b => b.decision_id === d.id);
-      const dSecretBallots = adminCache.ballots.filter(b => b.decision_id === d.id);
-      const sourceBallots = isOpenVote ? dOpenBallots : dSecretBallots;
+    function exportSelectedPDF() {
+      if (selectedDecisionIds.size === 0) {
+        alert('Lütfen PDF tutanağa eklenecek en az bir karar seçin.');
+        return;
+      }
+      exportPDF(Array.from(selectedDecisionIds));
+    }
 
-      const kabul = sourceBallots.filter(b => b.choice === 'kabul').length;
-      const ret = sourceBallots.filter(b => b.choice === 'ret').length;
-      const cekimser = sourceBallots.filter(b => b.choice === 'cekimser').length;
-      const dParts = adminCache.participations.filter(p => p.decision_id === d.id).map(p => p.member_id);
-      const voterNames = adminCache.members.filter(m => dParts.includes(m.id)).map(m => m.name);
+    function exportPDF(ids) {
+      const idList = Array.isArray(ids) ? ids : [ids];
+      const targets = adminCache.decisions.filter(x => idList.includes(x.id));
+      if (!targets.length) return;
       const today = new Date().toLocaleDateString('tr-TR');
 
-      const voteNoteHtml = isOpenVote
-        ? `<p style="font-size: 12px; color: #48484A; margin-bottom: 24px;"><strong>Açık Oylama Dağılımı:</strong> ${dOpenBallots.length ? dOpenBallots.map(b => `${b.member_name} (${formatChoiceLabel(b.choice)})`).join(', ') : 'Henüz açık oy kaydı yok'}</p>`
-        : `<p style="font-size: 12px; color: #6E6E73; margin-bottom: 24px;"><strong>Oylamaya Katılan Üyeler:</strong> ${voterNames.length ? voterNames.join(', ') : 'Henüz katılım yok'}<br/><em>* Gizli oylama gereği bireysel oy tercihleri kimliklerden bağımsız olarak kaydedilmiştir.</em></p>`;
+      const sectionsHtml = targets.map((d, idx) => {
+        const isOpenVote = d.vote_mode === 'open';
+        const dOpenBallots = adminCache.openBallots.filter(b => b.decision_id === d.id);
+        const dSecretBallots = adminCache.ballots.filter(b => b.decision_id === d.id);
+        const sourceBallots = isOpenVote ? dOpenBallots : dSecretBallots;
+
+        const kabul = sourceBallots.filter(b => b.choice === 'kabul').length;
+        const ret = sourceBallots.filter(b => b.choice === 'ret').length;
+        const cekimser = sourceBallots.filter(b => b.choice === 'cekimser').length;
+        const dParts = adminCache.participations.filter(p => p.decision_id === d.id).map(p => p.member_id);
+        const voterNames = adminCache.members.filter(m => dParts.includes(m.id)).map(m => m.name);
+        const isClosed = d.status === 'closed';
+        const outcome = getDecisionOutcomeBadge(kabul, ret, cekimser, isClosed);
+
+        const voteNoteHtml = isOpenVote
+          ? `<p style="font-size: 12px; color: #48484A; margin-bottom: 18px;"><strong>Açık Oylama Dağılımı:</strong> ${dOpenBallots.length ? dOpenBallots.map(b => `${b.member_name} (${formatChoiceLabel(b.choice)})`).join(', ') : 'Henüz açık oy kaydı yok'}</p>`
+          : `<p style="font-size: 12px; color: #6E6E73; margin-bottom: 18px;"><strong>Oylamaya Katılan Üyeler:</strong> ${voterNames.length ? voterNames.join(', ') : 'Henüz katılım yok'}<br/><em>* Gizli oylama gereği bireysel oy tercihleri kimliklerden bağımsız olarak kaydedilmiştir.</em></p>`;
+
+        return `
+          <div style="${idx > 0 ? 'page-break-before: always; padding-top: 12px;' : ''}">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px;">
+              <h2 style="font-size: 17px; font-weight: 600; margin: 0;">${d.code} — ${d.title}</h2>
+              <span style="font-size: 11px; font-weight: 700; color: #12233E;">${outcome.label} • Açan: ${d.created_by_name || 'Anonim'}</span>
+            </div>
+            <p style="font-size: 13px; color: #48484A; margin-bottom: 18px;">${d.description || '-'}</p>
+
+            <h3 style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #12233E; border-bottom: 1px solid #E5E5EA; padding-bottom: 6px; margin-bottom: 10px;">1. ${isOpenVote ? 'Açık Oylama' : 'Gizli Oylama'} Sonuçları (${isClosed ? 'Oylama Kapandı' : 'Oylama Açık'})</h3>
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 13px;">
+              <tr>
+                <td style="border: 1px solid #E5E5EA; padding: 8px; text-align: center;"><strong>Kabul</strong><br/><span style="font-size: 18px; color: #12233E;">${kabul}</span></td>
+                <td style="border: 1px solid #E5E5EA; padding: 8px; text-align: center;"><strong>Ret</strong><br/><span style="font-size: 18px; color: #5A1E2E;">${ret}</span></td>
+                <td style="border: 1px solid #E5E5EA; padding: 8px; text-align: center;"><strong>Çekimser</strong><br/><span style="font-size: 18px;">${cekimser}</span></td>
+                <td style="border: 1px solid #E5E5EA; padding: 8px; text-align: center;"><strong>Katılım</strong><br/><span style="font-size: 18px;">${voterNames.length} / ${adminCache.members.length}</span></td>
+              </tr>
+            </table>
+            ${voteNoteHtml}
+
+            <h3 style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #12233E; border-bottom: 1px solid #E5E5EA; padding-bottom: 6px; margin-bottom: 10px;">2. Departman ve Uygulama Takibi</h3>
+            <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 24px;">
+              <tr><td style="border: 1px solid #E5E5EA; padding: 7px; width: 30%; color: #6E6E73;">İlgili Departman</td><td style="border: 1px solid #E5E5EA; padding: 7px; font-weight: 500;">${d.department || '-'}</td></tr>
+              <tr><td style="border: 1px solid #E5E5EA; padding: 7px; color: #6E6E73;">Sorumlu Kişi</td><td style="border: 1px solid #E5E5EA; padding: 7px; font-weight: 500;">${d.assignee || '-'}</td></tr>
+              <tr><td style="border: 1px solid #E5E5EA; padding: 7px; color: #6E6E73;">Hedef Tarih</td><td style="border: 1px solid #E5E5EA; padding: 7px; font-weight: 500;">${d.due_date || '-'}</td></tr>
+              <tr><td style="border: 1px solid #E5E5EA; padding: 7px; color: #6E6E73;">Uygulama Durumu</td><td style="border: 1px solid #E5E5EA; padding: 7px; font-weight: 500;">${d.exec_status || 'Başlamadı'} (%${d.progress || 0})</td></tr>
+              <tr><td style="border: 1px solid #E5E5EA; padding: 7px; color: #6E6E73;">İlerleme Notu</td><td style="border: 1px solid #E5E5EA; padding: 7px;">${d.exec_note || '-'}</td></tr>
+            </table>
+          </div>
+        `;
+      }).join('');
 
       const printArea = document.getElementById('pdf-print-area');
       printArea.innerHTML = `
@@ -843,36 +986,13 @@
             <div>
               <div style="font-size: 11px; color: #9C7624; font-weight: 600; letter-spacing: 0.06em;">PM TAILOR MADE CONSULTING</div>
               <div style="font-size: 18px; font-weight: 700; color: #12233E; margin-top: 2px;">PM AI & KNOWLEDGE OS</div>
-              <div style="font-size: 12px; color: #6E6E73;">Kurumsal Yönetim ve Oylama • Resmi Karar Tutanağı</div>
+              <div style="font-size: 12px; color: #6E6E73;">Çarşıbaşı Kurumsal Yönetim • Resmi Karar Tutanağı (${targets.length} Karar)</div>
             </div>
             <div style="text-align: right; font-size: 12px; color: #6E6E73;">
-              <div><strong>Karar No:</strong> ${d.code}</div>
               <div><strong>Tarih:</strong> ${today}</div>
             </div>
           </div>
-
-          <h2 style="font-size: 18px; font-weight: 600; margin-bottom: 6px;">${d.title}</h2>
-          <p style="font-size: 13px; color: #48484A; margin-bottom: 24px;">${d.description || '-'}</p>
-
-          <h3 style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #12233E; border-bottom: 1px solid #E5E5EA; padding-bottom: 6px; margin-bottom: 12px;">1. ${isOpenVote ? 'Açık Oylama' : 'Gizli Oylama'} Sonuçları (${d.status === 'closed' ? 'Oylama Kapandı' : 'Oylama Açık'})</h3>
-          <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 13px;">
-            <tr>
-              <td style="border: 1px solid #E5E5EA; padding: 10px; text-align: center;"><strong>Kabul</strong><br/><span style="font-size: 20px; color: #12233E;">${kabul}</span></td>
-              <td style="border: 1px solid #E5E5EA; padding: 10px; text-align: center;"><strong>Ret</strong><br/><span style="font-size: 20px; color: #5A1E2E;">${ret}</span></td>
-              <td style="border: 1px solid #E5E5EA; padding: 10px; text-align: center;"><strong>Çekimser</strong><br/><span style="font-size: 20px;">${cekimser}</span></td>
-              <td style="border: 1px solid #E5E5EA; padding: 10px; text-align: center;"><strong>Katılım</strong><br/><span style="font-size: 20px;">${voterNames.length} / ${adminCache.members.length}</span></td>
-            </tr>
-          </table>
-          ${voteNoteHtml}
-
-          <h3 style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #12233E; border-bottom: 1px solid #E5E5EA; padding-bottom: 6px; margin-bottom: 12px;">2. Departman ve Uygulama Takibi</h3>
-          <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
-            <tr><td style="border: 1px solid #E5E5EA; padding: 8px; width: 30%; color: #6E6E73;">İlgili Departman</td><td style="border: 1px solid #E5E5EA; padding: 8px; font-weight: 500;">${d.department || '-'}</td></tr>
-            <tr><td style="border: 1px solid #E5E5EA; padding: 8px; color: #6E6E73;">Sorumlu Kişi</td><td style="border: 1px solid #E5E5EA; padding: 8px; font-weight: 500;">${d.assignee || '-'}</td></tr>
-            <tr><td style="border: 1px solid #E5E5EA; padding: 8px; color: #6E6E73;">Hedef Tarih</td><td style="border: 1px solid #E5E5EA; padding: 8px; font-weight: 500;">${d.due_date || '-'}</td></tr>
-            <tr><td style="border: 1px solid #E5E5EA; padding: 8px; color: #6E6E73;">Uygulama Durumu</td><td style="border: 1px solid #E5E5EA; padding: 8px; font-weight: 500;">${d.exec_status || 'Başlamadı'} (%${d.progress || 0})</td></tr>
-            <tr><td style="border: 1px solid #E5E5EA; padding: 8px; color: #6E6E73;">İlerleme Notu</td><td style="border: 1px solid #E5E5EA; padding: 8px;">${d.exec_note || '-'}</td></tr>
-          </table>
+          ${sectionsHtml}
         </div>
       `;
       printArea.classList.remove('hidden');
@@ -925,6 +1045,7 @@
 
     async function deleteDecision(id) {
       if (!confirm('Bu kararı ve oylarını silmek istediğinize emin misiniz?')) return;
+      selectedDecisionIds.delete(id);
       await db.from('decisions').delete().eq('id', id);
       loadAdminView();
     }
