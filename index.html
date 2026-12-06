@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Çarşıbaşı x PM AI & KNOWLEDGE OS</title>
+  <title>PM AI & KNOWLEDGE OS | PM Tailor Made Consulting</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,10 +19,13 @@
           },
           colors: {
             brand: {
+              navy: '#12233E',
+              navyHover: '#0B1628',
               burgundy: '#5A1E2E',
               burgundyHover: '#451522',
-              gold: '#A38554',
-              goldLight: '#F7F3EC',
+              gold: '#C49A3C',
+              goldDark: '#9C7624',
+              goldLight: '#F9F5EC',
               bg: '#FBFBFD'
             }
           },
@@ -43,27 +46,61 @@
     }
   </style>
 </head>
-<body class="text-[#1D1D1F] min-h-screen font-sans selection:bg-brand-burgundy selection:text-white">
+<body class="text-[#1D1D1F] min-h-screen font-sans selection:bg-brand-navy selection:text-white">
 
-  <!-- Apple Tarzı Cam Efektli Üst Bar -->
-  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-xl border-b border-black/[0.06]">
-    <div class="max-w-3xl mx-auto px-5 py-4 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-4">
-        <!-- Çarşıbaşı 1946 Marka Logosu -->
-        <div class="flex flex-col items-center leading-none">
-          <span class="font-serif text-xl md:text-2xl font-semibold tracking-tight text-[#1D1D1F]">ÇARŞIBAŞI</span>
-          <span class="text-[9px] font-serif tracking-[0.25em] text-brand-gold mt-0.5">1946</span>
+  <!-- Üst Bar (Logoya tıklayınca ana menüye döner) -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-xl border-b border-black/[0.06]">
+    <div class="max-w-3xl mx-auto px-5 py-3.5 flex items-center justify-between gap-4">
+      <button type="button" onclick="goHome()" title="Ana Menüye Dön" class="text-left group flex items-center gap-3.5 focus:outline-none">
+        <!-- PM Tailor Made Consulting Motif & Logo -->
+        <div class="flex items-center gap-2.5 pr-3 border-r border-black/10">
+          <svg class="w-8 h-8 shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="6" y="6" width="10" height="4" rx="1" fill="#C49A3C"/>
+            <rect x="12" y="10" width="4" height="8" rx="1" fill="#C49A3C"/>
+            <rect x="20" y="6" width="8" height="4" rx="1" fill="#9C7624"/>
+            <rect x="24" y="10" width="4" height="6" rx="1" fill="#9C7624"/>
+            <rect x="32" y="6" width="10" height="4" rx="1" fill="#C49A3C"/>
+            <rect x="32" y="10" width="4" height="8" rx="1" fill="#C49A3C"/>
+            <rect x="6" y="16" width="4" height="14" rx="1" fill="#9C7624"/>
+            <rect x="10" y="26" width="8" height="4" rx="1" fill="#9C7624"/>
+            <rect x="18" y="16" width="12" height="16" rx="2" stroke="#C49A3C" stroke-width="2.5"/>
+            <rect x="38" y="16" width="4" height="14" rx="1" fill="#9C7624"/>
+            <rect x="30" y="26" width="8" height="4" rx="1" fill="#9C7624"/>
+            <rect x="6" y="34" width="10" height="4" rx="1" fill="#C49A3C"/>
+            <rect x="12" y="30" width="4" height="4" rx="1" fill="#C49A3C"/>
+            <rect x="20" y="38" width="8" height="4" rx="1" fill="#9C7624"/>
+            <rect x="20" y="32" width="4" height="6" rx="1" fill="#9C7624"/>
+            <rect x="32" y="34" width="10" height="4" rx="1" fill="#C49A3C"/>
+            <rect x="32" y="30" width="4" height="4" rx="1" fill="#C49A3C"/>
+          </svg>
+          <div class="leading-tight">
+            <div class="font-serif text-lg font-bold tracking-tight text-brand-navy group-hover:text-brand-burgundy transition">PM</div>
+            <div class="text-[8px] font-semibold tracking-[0.14em] uppercase text-brand-goldDark">TAILOR MADE</div>
+          </div>
         </div>
-        <div class="h-7 w-px bg-black/10"></div>
-        <div>
-          <div class="text-[11px] font-semibold tracking-wider uppercase text-brand-burgundy">PM AI & KNOWLEDGE OS</div>
-          <p id="header-subtitle" class="text-[11px] text-[#86868B]">Kurumsal Yönetim ve Gizli Oylama</p>
-        </div>
-      </div>
 
-      <button id="logout-btn" onclick="logout()" class="hidden text-xs font-medium text-[#1D1D1F] bg-[#F5F5F7] hover:bg-[#E8E8ED] px-3.5 py-2 rounded-full transition">
-        Çıkış Yap
+        <!-- Başlık Hiyerarşisi -->
+        <div class="space-y-0.5">
+          <div class="text-xs md:text-sm font-bold tracking-wide text-brand-navy group-hover:text-brand-burgundy transition">
+            PM AI & KNOWLEDGE OS
+          </div>
+          <div class="text-[11px] font-medium text-[#6E6E73]">
+            Kurumsal Yönetim ve Gizli Oylama
+          </div>
+          <div class="text-[10px] font-semibold tracking-wide text-brand-goldDark">
+            PM Tailor Made Consulting
+          </div>
+        </div>
       </button>
+
+      <div class="flex items-center gap-2">
+        <button id="home-btn" onclick="goHome()" class="hidden sm:inline-flex text-xs font-medium text-[#6E6E73] hover:text-[#1D1D1F] bg-[#F5F5F7] hover:bg-[#E8E8ED] px-3 py-2 rounded-full transition">
+          Ana Menü
+        </button>
+        <button id="logout-btn" onclick="logout()" class="hidden text-xs font-medium text-[#1D1D1F] bg-[#F5F5F7] hover:bg-[#E8E8ED] px-3.5 py-2 rounded-full transition">
+          Çıkış Yap
+        </button>
+      </div>
     </div>
   </header>
 
@@ -71,16 +108,25 @@
 
     <!-- 1. GİRİŞ EKRANI -->
     <section id="login-view" class="space-y-8">
-      <!-- Karşılama & Nasıl Kullanılır -->
-      <div class="text-center space-y-2 max-w-xl mx-auto">
-        <span class="inline-block text-[11px] font-semibold tracking-widest uppercase text-brand-gold bg-brand-goldLight px-3 py-1 rounded-full">80. Yıl Kurumsal Yönetim</span>
-        <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-[#1D1D1F]">Güvenli Karar ve Oylama Merkezi</h2>
-        <p class="text-sm text-[#86868B] leading-relaxed">Adınızı seçin, ilk girişte sadece sizin bileceğiniz 4 haneli gizli PIN kodunuzu belirleyin ve kararları saniyeler içinde oylayın.</p>
+      <!-- Karşılama & Başlık Bloğu -->
+      <div class="bg-white rounded-3xl p-7 md:p-8 shadow-apple border border-black/[0.04] text-center space-y-3">
+        <div class="space-y-1">
+          <div class="text-base md:text-lg font-bold tracking-wide text-brand-navy">PM AI & KNOWLEDGE OS</div>
+          <div class="text-xs md:text-sm font-medium text-[#6E6E73]">Kurumsal Yönetim ve Gizli Oylama</div>
+        </div>
+        <div class="h-px w-16 bg-brand-gold/40 mx-auto my-2"></div>
+        <div class="space-y-0.5">
+          <div class="text-sm font-semibold text-brand-goldDark">PM Tailor Made Consulting</div>
+          <div class="text-xs font-semibold tracking-wide text-brand-navy">PM AI & KNOWLEDGE OS</div>
+          <div class="text-xs text-[#6E6E73]">Kurumsal Yönetim ve Gizli Oylama</div>
+        </div>
+        <p class="text-xs text-[#86868B] max-w-md mx-auto pt-2 leading-relaxed">
+          Çarşıbaşı <span class="font-serif text-brand-burgundy font-semibold">1946</span> kurumsal karar süreçleri için tasarlanmış güvenli oylama ve aksiyon takip platformu.
+        </p>
       </div>
 
       <!-- Giriş Kartı -->
       <div class="bg-white rounded-3xl shadow-apple-lg border border-black/[0.04] overflow-hidden max-w-lg mx-auto">
-        <!-- Apple Segmented Control -->
         <div class="p-2 bg-[#F5F5F7] m-4 rounded-2xl grid grid-cols-2 gap-1 text-xs font-semibold">
           <button id="tab-member" onclick="switchTab('member')" class="py-2.5 rounded-xl bg-white text-[#1D1D1F] shadow-sm transition">Kurul Üyesi Girişi</button>
           <button id="tab-admin" onclick="switchTab('admin')" class="py-2.5 rounded-xl text-[#86868B] hover:text-[#1D1D1F] transition">Moderatör Girişi</button>
@@ -90,7 +136,7 @@
         <div id="member-login-box" class="px-6 pb-8 pt-2 space-y-5">
           <div>
             <label class="block text-xs font-medium text-[#86868B] mb-2">Adınız Soyadınız</label>
-            <select id="member-select" onchange="onMemberSelect()" class="w-full bg-[#F5F5F7] border border-transparent focus:border-brand-burgundy/30 focus:bg-white rounded-2xl px-4 py-3.5 text-sm text-[#1D1D1F] outline-none transition">
+            <select id="member-select" onchange="onMemberSelect()" class="w-full bg-[#F5F5F7] border border-transparent focus:border-brand-navy/30 focus:bg-white rounded-2xl px-4 py-3.5 text-sm text-[#1D1D1F] outline-none transition">
               <option value="">Listeden adınızı seçin...</option>
             </select>
           </div>
@@ -99,9 +145,9 @@
             <div id="pin-info-badge" class="text-xs p-3.5 rounded-2xl leading-relaxed"></div>
             <div>
               <label id="pin-label" class="block text-xs font-medium text-[#86868B] mb-2">4 Haneli Gizli PIN</label>
-              <input id="member-pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" class="w-full bg-[#F5F5F7] border border-transparent focus:border-brand-burgundy/30 focus:bg-white rounded-2xl px-4 py-3.5 text-center text-2xl tracking-[0.6em] font-semibold outline-none transition" />
+              <input id="member-pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" class="w-full bg-[#F5F5F7] border border-transparent focus:border-brand-navy/30 focus:bg-white rounded-2xl px-4 py-3.5 text-center text-2xl tracking-[0.6em] font-semibold outline-none transition" />
             </div>
-            <button onclick="handleMemberLogin()" class="w-full bg-brand-burgundy hover:bg-brand-burgundyHover text-white font-medium py-3.5 rounded-2xl text-sm shadow-sm transition">
+            <button onclick="handleMemberLogin()" class="w-full bg-brand-navy hover:bg-brand-navyHover text-white font-medium py-3.5 rounded-2xl text-sm shadow-sm transition">
               Oylama Ekranına Gir
             </button>
           </div>
@@ -112,7 +158,7 @@
         <div id="admin-login-box" class="px-6 pb-8 pt-2 space-y-5 hidden">
           <div>
             <label class="block text-xs font-medium text-[#86868B] mb-2">Moderatör Şifresi</label>
-            <input id="admin-pin" type="password" placeholder="Şifreyi girin" class="w-full bg-[#F5F5F7] border border-transparent focus:border-brand-burgundy/30 focus:bg-white rounded-2xl px-4 py-3.5 text-sm outline-none transition" />
+            <input id="admin-pin" type="password" placeholder="Şifreyi girin" class="w-full bg-[#F5F5F7] border border-transparent focus:border-brand-navy/30 focus:bg-white rounded-2xl px-4 py-3.5 text-sm outline-none transition" />
           </div>
           <button onclick="handleAdminLogin()" class="w-full bg-[#1D1D1F] hover:bg-black text-white font-medium py-3.5 rounded-2xl text-sm shadow-sm transition">
             Yönetim Paneline Gir
@@ -121,18 +167,18 @@
         </div>
       </div>
 
-      <!-- Alt Bilgi -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-2xl mx-auto pt-2 text-center">
-        <div class="p-4">
-          <div class="text-xs font-semibold text-[#1D1D1F]">1. Kişisel PIN</div>
-          <p class="text-[11px] text-[#86868B] mt-1">Şifreniz kriptografik olarak saklanır, kimse göremez.</p>
+      <!-- Nasıl Kullanılır Adımları -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-2xl mx-auto pt-1 text-center">
+        <div class="bg-white/70 rounded-2xl p-4 border border-black/[0.03]">
+          <div class="text-xs font-semibold text-brand-navy">1. Kişisel PIN</div>
+          <p class="text-[11px] text-[#86868B] mt-1">İlk girişte kendi 4 haneli şifrenizi belirleyin; kimse göremez.</p>
         </div>
-        <div class="p-4">
-          <div class="text-xs font-semibold text-[#1D1D1F]">2. Gizli Sandık</div>
+        <div class="bg-white/70 rounded-2xl p-4 border border-black/[0.03]">
+          <div class="text-xs font-semibold text-brand-navy">2. Gizli Sandık</div>
           <p class="text-[11px] text-[#86868B] mt-1">Katılımınız kaydedilir, oy tercihiniz isimsiz kalır.</p>
         </div>
-        <div class="p-4">
-          <div class="text-xs font-semibold text-[#1D1D1F]">3. Hızlı Karar</div>
+        <div class="bg-white/70 rounded-2xl p-4 border border-black/[0.03]">
+          <div class="text-xs font-semibold text-brand-navy">3. Hızlı Karar</div>
           <p class="text-[11px] text-[#86868B] mt-1">Tek link ile telefondan 30 saniyede tamamlanır.</p>
         </div>
       </div>
@@ -142,11 +188,11 @@
     <section id="member-view" class="hidden space-y-6 max-w-xl mx-auto">
       <div class="bg-white rounded-3xl p-6 shadow-apple border border-black/[0.04] flex items-center justify-between">
         <div>
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-brand-gold">Hoş Geldiniz</p>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-brand-goldDark">Hoş Geldiniz</p>
           <h2 id="member-name" class="text-xl font-semibold text-[#1D1D1F] mt-0.5"></h2>
           <p id="member-role" class="text-xs text-[#86868B]"></p>
         </div>
-        <span id="pending-count" class="bg-brand-goldLight text-brand-burgundy text-xs font-semibold px-3.5 py-1.5 rounded-full"></span>
+        <span id="pending-count" class="bg-brand-goldLight text-brand-navy text-xs font-semibold px-3.5 py-1.5 rounded-full"></span>
       </div>
       <div id="vote-card-container"></div>
     </section>
@@ -159,7 +205,7 @@
           <div class="text-xs font-semibold text-[#1D1D1F]">Tek Oylama Linki</div>
           <p class="text-xs text-[#86868B]">Tüm kurul üyeleri bu linkten kendi gizli PIN kodlarıyla giriş yapar.</p>
         </div>
-        <button onclick="copyAppLink(this)" class="bg-brand-burgundy hover:bg-brand-burgundyHover text-white text-xs font-medium px-5 py-2.5 rounded-full whitespace-nowrap transition">
+        <button onclick="copyAppLink(this)" class="bg-brand-navy hover:bg-brand-navyHover text-white text-xs font-medium px-5 py-2.5 rounded-full whitespace-nowrap transition">
           WhatsApp İçin Linki Kopyala
         </button>
       </div>
@@ -172,14 +218,14 @@
         </div>
         <form id="new-decision-form" class="space-y-3.5">
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <input id="d-code" required placeholder="Karar No (YK-2026-02)" class="bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm outline-none focus:bg-white focus:ring-2 focus:ring-brand-burgundy/20 transition" />
-            <input id="d-title" required placeholder="Karar Başlığı" class="bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm md:col-span-2 outline-none focus:bg-white focus:ring-2 focus:ring-brand-burgundy/20 transition" />
+            <input id="d-code" required placeholder="Karar No (YK-2026-02)" class="bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm outline-none focus:bg-white focus:ring-2 focus:ring-brand-navy/20 transition" />
+            <input id="d-title" required placeholder="Karar Başlığı" class="bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm md:col-span-2 outline-none focus:bg-white focus:ring-2 focus:ring-brand-navy/20 transition" />
           </div>
-          <textarea id="d-desc" rows="2" placeholder="Kararın açıklaması..." class="w-full bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm outline-none focus:bg-white focus:ring-2 focus:ring-brand-burgundy/20 transition"></textarea>
+          <textarea id="d-desc" rows="2" placeholder="Kararın açıklaması..." class="w-full bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm outline-none focus:bg-white focus:ring-2 focus:ring-brand-navy/20 transition"></textarea>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <input id="d-dept" placeholder="İlgili Departman" class="bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm outline-none focus:bg-white focus:ring-2 focus:ring-brand-burgundy/20 transition" />
-            <input id="d-assignee" placeholder="Sorumlu Kişi" class="bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm outline-none focus:bg-white focus:ring-2 focus:ring-brand-burgundy/20 transition" />
-            <input id="d-due" type="date" class="bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm text-[#86868B] outline-none focus:bg-white focus:ring-2 focus:ring-brand-burgundy/20 transition" />
+            <input id="d-dept" placeholder="İlgili Departman" class="bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm outline-none focus:bg-white focus:ring-2 focus:ring-brand-navy/20 transition" />
+            <input id="d-assignee" placeholder="Sorumlu Kişi" class="bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm outline-none focus:bg-white focus:ring-2 focus:ring-brand-navy/20 transition" />
+            <input id="d-due" type="date" class="bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm text-[#86868B] outline-none focus:bg-white focus:ring-2 focus:ring-brand-navy/20 transition" />
           </div>
           <div class="pt-1">
             <button type="submit" class="bg-[#1D1D1F] hover:bg-black text-white text-sm font-medium px-6 py-3 rounded-full transition">Kararı Oylamaya Aç</button>
@@ -200,15 +246,22 @@
           <p class="text-xs text-[#86868B]">Yeni üye ekleyebilir veya şifresini unutan üyelerin PIN kodunu sıfırlayabilirsiniz.</p>
         </div>
         <form id="new-member-form" class="flex flex-col sm:flex-row gap-2.5">
-          <input id="m-name" required placeholder="Üye Adı Soyadı" class="bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm flex-1 outline-none focus:bg-white focus:ring-2 focus:ring-brand-burgundy/20 transition" />
-          <input id="m-role" placeholder="Unvan (Örn: YK Üyesi)" class="bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm flex-1 outline-none focus:bg-white focus:ring-2 focus:ring-brand-burgundy/20 transition" />
-          <button type="submit" class="bg-brand-burgundy hover:bg-brand-burgundyHover text-white text-sm font-medium px-6 py-3 rounded-2xl transition">Üye Ekle</button>
+          <input id="m-name" required placeholder="Üye Adı Soyadı" class="bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm flex-1 outline-none focus:bg-white focus:ring-2 focus:ring-brand-navy/20 transition" />
+          <input id="m-role" placeholder="Unvan (Örn: YK Üyesi)" class="bg-[#F5F5F7] rounded-2xl px-4 py-3 text-sm flex-1 outline-none focus:bg-white focus:ring-2 focus:ring-brand-navy/20 transition" />
+          <button type="submit" class="bg-brand-navy hover:bg-brand-navyHover text-white text-sm font-medium px-6 py-3 rounded-2xl transition">Üye Ekle</button>
         </form>
         <div id="admin-members-list" class="divide-y divide-black/[0.05]"></div>
       </div>
     </section>
 
   </main>
+
+  <!-- Alt Marka İmzası -->
+  <footer class="max-w-3xl mx-auto px-5 pb-10 pt-2 text-center">
+    <p class="text-[11px] text-[#86868B]">
+      PM AI & KNOWLEDGE OS • <span class="font-medium text-brand-navy">PM Tailor Made Consulting</span> • Çarşıbaşı <span class="font-serif text-brand-burgundy">1946</span>
+    </p>
+  </footer>
 
   <!-- GİZLİ PDF YAZDIRMA ALANI -->
   <div id="pdf-print-area" class="hidden"></div>
@@ -237,6 +290,20 @@
       const select = document.getElementById('member-select');
       select.innerHTML = '<option value="">Listeden adınızı seçin...</option>' +
         allMembers.map(m => `<option value="${m.id}">${m.name} (${m.role})</option>`).join('');
+    }
+
+    function goHome() {
+      if (currentMember || !document.getElementById('admin-view').classList.contains('hidden')) {
+        window.location.reload();
+        return;
+      }
+      document.getElementById('login-view').classList.remove('hidden');
+      document.getElementById('member-view').classList.add('hidden');
+      document.getElementById('admin-view').classList.add('hidden');
+      document.getElementById('home-btn').classList.add('hidden');
+      document.getElementById('logout-btn').classList.add('hidden');
+      switchTab('member');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function switchTab(tab) {
@@ -300,6 +367,7 @@
       currentMember = member;
       document.getElementById('login-view').classList.add('hidden');
       document.getElementById('member-view').classList.remove('hidden');
+      document.getElementById('home-btn').classList.remove('hidden');
       document.getElementById('logout-btn').classList.remove('hidden');
       document.getElementById('member-name').innerText = member.name;
       document.getElementById('member-role').innerText = member.role;
@@ -334,7 +402,7 @@
           <div class="space-y-3">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="text-[11px] font-semibold bg-[#F5F5F7] text-[#1D1D1F] px-3 py-1 rounded-full">${d.code}</span>
-              ${d.department ? `<span class="text-[11px] font-medium bg-brand-goldLight text-brand-burgundy px-3 py-1 rounded-full">${d.department}</span>` : ''}
+              ${d.department ? `<span class="text-[11px] font-medium bg-brand-goldLight text-brand-navy px-3 py-1 rounded-full">${d.department}</span>` : ''}
             </div>
             <h3 class="text-xl md:text-2xl font-semibold text-[#1D1D1F] tracking-tight">${d.title}</h3>
             <p class="text-[#6E6E73] text-sm leading-relaxed">${d.description || ''}</p>
@@ -343,7 +411,7 @@
             <strong class="text-[#1D1D1F]">Gizlilik Güvencesi:</strong> Oy kullandığınız bilgisi kaydedilir, ancak seçiminiz isminizle eşleştirilmeden gizli sandığa aktarılır.
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-            <button onclick="castVote('${d.id}', 'kabul')" class="bg-[#1D1D1F] hover:bg-emerald-700 text-white font-medium py-4 rounded-2xl text-sm transition">Kabul</button>
+            <button onclick="castVote('${d.id}', 'kabul')" class="bg-brand-navy hover:bg-emerald-700 text-white font-medium py-4 rounded-2xl text-sm transition">Kabul</button>
             <button onclick="castVote('${d.id}', 'ret')" class="bg-brand-burgundy hover:bg-brand-burgundyHover text-white font-medium py-4 rounded-2xl text-sm transition">Ret</button>
             <button onclick="castVote('${d.id}', 'cekimser')" class="bg-[#F5F5F7] hover:bg-[#E8E8ED] text-[#1D1D1F] font-medium py-4 rounded-2xl text-sm transition">Çekimser</button>
           </div>
@@ -370,6 +438,7 @@
       errEl.classList.add('hidden');
       document.getElementById('login-view').classList.add('hidden');
       document.getElementById('admin-view').classList.remove('hidden');
+      document.getElementById('home-btn').classList.remove('hidden');
       document.getElementById('logout-btn').classList.remove('hidden');
       loadAdminView();
     }
@@ -398,6 +467,8 @@
             const dParts = adminCache.participations.filter(p => p.decision_id === d.id).map(p => p.member_id);
             const voterNames = adminCache.members.filter(m => dParts.includes(m.id)).map(m => m.name);
             const isClosed = d.status === 'closed';
+            const totalMembers = adminCache.members.length;
+            const rate = totalMembers ? Math.round((voterNames.length / totalMembers) * 100) : 0;
 
             return `
               <div class="bg-white rounded-3xl p-6 shadow-apple border border-black/[0.04] space-y-5">
@@ -408,7 +479,7 @@
                       <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full ${isClosed ? 'bg-[#1D1D1F] text-white' : 'bg-emerald-50 text-emerald-700'}">
                         ${isClosed ? 'Oylama Kapalı' : 'Oylama Açık'}
                       </span>
-                      ${d.department ? `<span class="text-[11px] font-medium bg-brand-goldLight text-brand-burgundy px-2.5 py-0.5 rounded-full">${d.department}</span>` : ''}
+                      ${d.department ? `<span class="text-[11px] font-medium bg-brand-goldLight text-brand-navy px-2.5 py-0.5 rounded-full">${d.department}</span>` : ''}
                     </div>
                     <h3 class="font-semibold text-lg text-[#1D1D1F]">${d.title}</h3>
                     <p class="text-xs text-[#86868B] leading-relaxed">${d.description || ''}</p>
@@ -417,7 +488,7 @@
                     <button onclick="toggleVotingStatus('${d.id}', '${isClosed ? 'active' : 'closed'}')" class="text-xs font-medium px-3 py-1.5 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] text-[#1D1D1F] transition">
                       ${isClosed ? 'Tekrar Aç' : 'Oylamayı Kapat'}
                     </button>
-                    <button onclick="exportPDF('${d.id}')" class="text-xs font-medium bg-brand-burgundy hover:bg-brand-burgundyHover text-white px-3.5 py-1.5 rounded-full transition">
+                    <button onclick="exportPDF('${d.id}')" class="text-xs font-medium bg-brand-navy hover:bg-brand-navyHover text-white px-3.5 py-1.5 rounded-full transition">
                       PDF Tutanak
                     </button>
                     <button onclick="deleteDecision('${d.id}')" class="text-xs text-[#86868B] hover:text-rose-600 px-2 py-1.5 transition">Sil</button>
@@ -426,13 +497,19 @@
 
                 <!-- Gizli Sandık -->
                 <div class="grid grid-cols-3 gap-3 text-center">
-                  <div class="bg-[#F5F5F7] rounded-2xl p-3.5"><div class="text-xl font-semibold text-[#1D1D1F]">${kabul}</div><div class="text-[11px] text-[#86868B] mt-0.5">Kabul</div></div>
+                  <div class="bg-[#F5F5F7] rounded-2xl p-3.5"><div class="text-xl font-semibold text-brand-navy">${kabul}</div><div class="text-[11px] text-[#86868B] mt-0.5">Kabul</div></div>
                   <div class="bg-[#F5F5F7] rounded-2xl p-3.5"><div class="text-xl font-semibold text-brand-burgundy">${ret}</div><div class="text-[11px] text-[#86868B] mt-0.5">Ret</div></div>
                   <div class="bg-[#F5F5F7] rounded-2xl p-3.5"><div class="text-xl font-semibold text-[#86868B]">${cekimser}</div><div class="text-[11px] text-[#86868B] mt-0.5">Çekimser</div></div>
                 </div>
 
-                <div class="text-xs text-[#86868B]">
-                  <strong class="text-[#1D1D1F]">Katılım (${voterNames.length}/${adminCache.members.length}):</strong> ${voterNames.length ? voterNames.join(', ') : 'Henüz yok'}
+                <div class="space-y-1.5">
+                  <div class="text-xs text-[#86868B] flex items-center justify-between">
+                    <span><strong class="text-[#1D1D1F]">Katılım (${voterNames.length}/${totalMembers}):</strong> ${voterNames.length ? voterNames.join(', ') : 'Henüz yok'}</span>
+                    <span class="font-semibold text-brand-navy">%${rate}</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-[#F5F5F7] rounded-full overflow-hidden">
+                    <div class="h-full bg-brand-navy transition-all duration-300" style="width: ${rate}%"></div>
+                  </div>
                 </div>
 
                 <!-- Departman Takibi -->
@@ -456,7 +533,7 @@
                       Durumu Kaydet
                     </button>
                   </div>
-                  <input id="note-${d.id}" value="${(d.exec_note || '').replace(/"/g, '&quot;')}" placeholder="Departman ilerleme notu ekle..." class="w-full bg-[#F5F5F7] rounded-xl px-3.5 py-2.5 text-xs outline-none focus:bg-white focus:ring-2 focus:ring-brand-burgundy/20 transition" />
+                  <input id="note-${d.id}" value="${(d.exec_note || '').replace(/"/g, '&quot;')}" placeholder="Departman ilerleme notu ekle..." class="w-full bg-[#F5F5F7] rounded-xl px-3.5 py-2.5 text-xs outline-none focus:bg-white focus:ring-2 focus:ring-brand-navy/20 transition" />
                 </div>
               </div>`;
           }).join('');
@@ -466,7 +543,7 @@
         <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <div class="font-medium text-sm text-[#1D1D1F]">${m.name} <span class="text-xs text-[#86868B] font-normal">• ${m.role}</span></div>
-            <div class="text-[11px] mt-0.5 ${m.pin_hash ? 'text-emerald-700' : 'text-brand-gold'}">
+            <div class="text-[11px] mt-0.5 ${m.pin_hash ? 'text-emerald-700' : 'text-brand-goldDark'}">
               ${m.pin_hash ? 'Kişisel PIN aktif' : 'Henüz ilk girişini yapmadı'}
             </div>
           </div>
@@ -506,10 +583,11 @@
       const printArea = document.getElementById('pdf-print-area');
       printArea.innerHTML = `
         <div style="font-family: Inter, sans-serif; color: #1D1D1F; line-height: 1.6;">
-          <div style="border-bottom: 2px solid #5A1E2E; padding-bottom: 14px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-end;">
+          <div style="border-bottom: 2px solid #12233E; padding-bottom: 14px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-end;">
             <div>
-              <div style="font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 600; letter-spacing: 0.02em;">ÇARŞIBAŞI <span style="font-size: 11px; color: #A38554; letter-spacing: 0.2em;">1946</span></div>
-              <div style="font-size: 11px; color: #5A1E2E; font-weight: 600; letter-spacing: 0.08em; margin-top: 2px;">PM AI & KNOWLEDGE OS • RESMİ KARAR TUTANAĞI</div>
+              <div style="font-size: 17px; font-weight: 700; color: #12233E; letter-spacing: 0.03em;">PM AI & KNOWLEDGE OS</div>
+              <div style="font-size: 12px; color: #6E6E73; margin-top: 2px;">Kurumsal Yönetim ve Gizli Oylama</div>
+              <div style="font-size: 11px; color: #9C7624; font-weight: 600; margin-top: 4px;">PM Tailor Made Consulting • Çarşıbaşı 1946</div>
             </div>
             <div style="text-align: right; font-size: 12px; color: #6E6E73;">
               <div><strong>Karar No:</strong> ${d.code}</div>
@@ -520,10 +598,10 @@
           <h2 style="font-size: 18px; font-weight: 600; margin-bottom: 6px;">${d.title}</h2>
           <p style="font-size: 13px; color: #48484A; margin-bottom: 24px;">${d.description || '-'}</p>
 
-          <h3 style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #5A1E2E; border-bottom: 1px solid #E5E5EA; padding-bottom: 6px; margin-bottom: 12px;">1. Gizli Oylama Sonuçları (${d.status === 'closed' ? 'Oylama Kapandı' : 'Oylama Açık'})</h3>
+          <h3 style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #12233E; border-bottom: 1px solid #E5E5EA; padding-bottom: 6px; margin-bottom: 12px;">1. Gizli Oylama Sonuçları (${d.status === 'closed' ? 'Oylama Kapandı' : 'Oylama Açık'})</h3>
           <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 13px;">
             <tr>
-              <td style="border: 1px solid #E5E5EA; padding: 10px; text-align: center;"><strong>Kabul</strong><br/><span style="font-size: 20px;">${kabul}</span></td>
+              <td style="border: 1px solid #E5E5EA; padding: 10px; text-align: center;"><strong>Kabul</strong><br/><span style="font-size: 20px; color: #12233E;">${kabul}</span></td>
               <td style="border: 1px solid #E5E5EA; padding: 10px; text-align: center;"><strong>Ret</strong><br/><span style="font-size: 20px; color: #5A1E2E;">${ret}</span></td>
               <td style="border: 1px solid #E5E5EA; padding: 10px; text-align: center;"><strong>Çekimser</strong><br/><span style="font-size: 20px;">${cekimser}</span></td>
               <td style="border: 1px solid #E5E5EA; padding: 10px; text-align: center;"><strong>Katılım</strong><br/><span style="font-size: 20px;">${voterNames.length} / ${adminCache.members.length}</span></td>
@@ -531,7 +609,7 @@
           </table>
           <p style="font-size: 12px; color: #6E6E73; margin-bottom: 24px;"><strong>Oylamaya Katılan Üyeler:</strong> ${voterNames.length ? voterNames.join(', ') : 'Henüz katılım yok'}<br/><em>* Gizli oylama gereği bireysel oy tercihleri kimliklerden bağımsız olarak kaydedilmiştir.</em></p>
 
-          <h3 style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #5A1E2E; border-bottom: 1px solid #E5E5EA; padding-bottom: 6px; margin-bottom: 12px;">2. Departman ve Uygulama Takibi</h3>
+          <h3 style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #12233E; border-bottom: 1px solid #E5E5EA; padding-bottom: 6px; margin-bottom: 12px;">2. Departman ve Uygulama Takibi</h3>
           <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
             <tr><td style="border: 1px solid #E5E5EA; padding: 8px; width: 30%; color: #6E6E73;">İlgili Departman</td><td style="border: 1px solid #E5E5EA; padding: 8px; font-weight: 500;">${d.department || '-'}</td></tr>
             <tr><td style="border: 1px solid #E5E5EA; padding: 8px; color: #6E6E73;">Sorumlu Kişi</td><td style="border: 1px solid #E5E5EA; padding: 8px; font-weight: 500;">${d.assignee || '-'}</td></tr>
