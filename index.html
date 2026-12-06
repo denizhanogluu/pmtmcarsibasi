@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ÇARŞIBAŞI | GOVERNANCE OS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen font-sans">
+
+  <!-- Üst Bar -->
+  <header class="bg-slate-900 text-white px-4 py-4 shadow">
+    <div class="max-w-3xl mx-auto flex items-center justify-between">
+      <div>
+        <h1 class="font-bold tracking-wider text-sm md:text-base">ÇARŞIBAŞI <span class="text-emerald-400 font-normal">| GOVERNANCE OS</span></h1>
+        <p id="header-subtitle" class="text-xs text-slate-400">Yükleniyor...</p>
+      </div>
+      <span id="role-badge" class="text-xs bg-slate-800 border border-slate-700 px-3 py-1 rounded-full"></span>
+    </div>
+  </header>
+
+  <!-- Ana İçerik -->
+  <main class="max-w-3xl mx-auto p-4 md:p-6">
+    <div id="loading" class="text-center py-16 text-slate-500">Bağlanıyor...</div>
+
+    <!-- ÜYE GİZLİ OYLAMA EKRANI -->
+    <section id="member-view" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex items-center justify-between">
+        <div>
+          <p class="text-xs text-slate-500 uppercase font-semibold">Hoş Geldiniz</p>
+          <h2 id="member-name" class="text-xl font-bold text-slate-900"></h2>
+          <p id="member-role" class="text-sm text-slate-500"></p>
+        </div>
+        <div class="text-right">
+          <span id="pending-count" class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full"></span>
+        </div>
+      </div>
+
+      <div id="vote-card-container"></div>
+    </section>
+
+    <!-- SEKRETARYA / YÖNETİM PANELİ -->
+    <section id="admin-view" class="hidden space-y-8">
+      <!-- Yeni Karar Ekle -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+        <h2 class="text-base font-bold mb-4">➕ Yeni Karar Ekle</h2>
+        <form id="new-decision-form" class="space-y-3">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <input id="d-code" required placeholder="Karar No (Örn: YK-2026-02)" class="border rounded-lg px-3 py-2 text-sm" />
+            <input id="d-title" required placeholder="Karar Başlığı" class="border rounded-lg px-3 py-2 text-sm md:col-span-2" />
+          </div>
+          <textarea id="d-desc" rows="2" placeholder="Kararın kısa açıklaması..." class="w-full border rounded-lg px-3 py-2 text-sm"></textarea>
+          <button type="submit" class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-4 py-2 rounded-lg">Kararı Oylamaya Aç</button>
+        </form>
+      </div>
+
+      <!-- Kararlar ve Gizli Sandık Sonuçları -->
+      <div class="space-y-4">
+        <h2 class="text-base font-bold">📊 Aktif Kararlar ve Gizli Sandık Sonuçları</h2>
+        <div id="admin-decisions-list" class="space-y-4"></div>
+      </div>
+
+      <!-- Üyeler ve WhatsApp Sihirli Linkleri -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-bold">🔗 Kurul Üyeleri & Sihirli Linkler</h2>
+        </div>
+        <form id="new-member-form" class="flex flex-col md:flex-row gap-2">
+          <input id="m-name" required placeholder="Üye Adı Soyadı" class="border rounded-lg px-3 py-2 text-sm flex-1" />
+          <input id="m-role" placeholder="Unvan (Örn: YK Üyesi)" class="border rounded-lg px-3 py-2 text-sm flex-1" />
+          <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2 rounded-lg">Üye Ekle</button>
+        </form>
+        <div id="admin-members-list" class="divide-y divide-slate-100"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SUPABASE_URL = 'https://bbdqhvhzrqysvgnriqff.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_vpsfP8UlmAjcwG1SbSjA0Q_if85e2Jc';
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get('token');
+
+    async function init() {
+      document.getElementById('loading').classList.add('hidden');
+      if (token) {
+        await loadMemberView(token);
+      } else {
+        await loadAdminView();
+      }
+    }
+
+    // --- ÜYE GÖRÜNÜMÜ (SİHİRLİ LİNK) ---
+    let currentMember = null;
+    let pendingDecisions = [];
+
+    async function loadMemberView(magicToken) {
+      const { data: member } = await db.from('members').select('*').eq('magic_token', magicToken).single();
+      if (!member) {
+        document.getElementById('member-view').classList.remove('hidden');
+        document.getElementById('vote-card-container').innerHTML = `<div class="bg-red-50 text-red-700 p-6 rounded-2xl text-center font-medium">Geçersiz veya süresi dolmuş oylama linki.</div>`;
+        return;
+      }
+      currentMember = member;
+      document.getElementById('header-subtitle').innerText = 'Gizli Oylama Merkezi';
+      document.getElementById('role-badge').innerText = '🔒 Gizli Oylama';
+      document.getElementById('member-name').innerText = member.name;
+      document.getElementById('member-role').innerText = member.role;
+      document.getElementById('member-view').classList.remove('hidden');
+
+      const { data: decisions } = await db.from('decisions').select('*').eq('status', 'active').order('created_at', { ascending: true });
+      const { data: voted } = await db.from('vote_participation').select('decision_id').eq('member_id', member.id);
+      const votedIds = new Set((voted || []).map(v => v.decision_id));
+
+      pendingDecisions = (decisions || []).filter(d => !votedIds.has(d.id));
+      renderNextCard();
+    }
+
+    function renderNextCard() {
+      const container = document.getElementById('vote-card-container');
+      document.getElementById('pending-count').innerText = `${pendingDecisions.length} Bekleyen Karar`;
+
+      if (pendingDecisions.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-10 text-center shadow-sm border border-slate-200 space-y-2">
+            <div class="text-4xl">✅</div>
+            <h3 class="text-lg font-bold text-slate-900">Tüm Oylamalar Tamamlandı</h3>
+            <p class="text-sm text-slate-500">Oylarınız kimliğinizden bağımsız olarak gizli sandığa aktarıldı. Sayfayı kapatabilirsiniz.</p>
+          </div>`;
+        return;
+      }
+
+      const d = pendingDecisions[0];
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 space-y-6">
+          <div>
+            <span class="text-xs font-bold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">${d.code}</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-3">${d.title}</h3>
+            <p class="text-slate-600 text-sm mt-2 leading-relaxed">${d.description || ''}</p>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 text-amber-800 text-xs p-3 rounded-xl">
+            🔒 <strong>Gizlilik Güvencesi:</strong> Oy kullandığınız bilgisi kaydedilir, ancak seçiminiz isminizle eşleştirilmeden gizli sandığa atılır.
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <button onclick="castVote('${d.id}', 'kabul')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-xl text-base transition">✓ KABUL</button>
+            <button onclick="castVote('${d.id}', 'ret')" class="bg-rose-600 hover:bg-rose-700 text-white font-bold py-4 rounded-xl text-base transition">✕ RET</button>
+            <button onclick="castVote('${d.id}', 'cekimser')" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-4 rounded-xl text-base transition">– ÇEKİMSER</button>
+          </div>
+        </div>`;
+    }
+
+    async function castVote(decisionId, choice) {
+      // 1. Katılımı kaydet (İsim var, oy tercihi YOK)
+      const { error: pErr } = await db.from('vote_participation').insert({ decision_id: decisionId, member_id: currentMember.id });
+      if (pErr) { alert('Bu kararda zaten oy kullandınız.'); return; }
+
+      // 2. Gizli oyu sandığa at (Oy tercihi var, isim YOK)
+      await db.from('secret_ballots').insert({ decision_id: decisionId, choice: choice });
+
+      pendingDecisions.shift();
+      renderNextCard();
+    }
+
+    // --- SEKRETARYA / YÖNETİM PANELİ ---
+    async function loadAdminView() {
+      document.getElementById('header-subtitle').innerText = 'Sekretarya ve Yönetim Paneli';
+      document.getElementById('role-badge').innerText = '⚙️ Yönetim Paneli';
+      document.getElementById('admin-view').classList.remove('hidden');
+
+      const { data: decisions } = await db.from('decisions').select('*').order('created_at', { ascending: false });
+      const { data: members } = await db.from('members').select('*').order('created_at', { ascending: true });
+      const { data: participations } = await db.from('vote_participation').select('*');
+      const { data: ballots } = await db.from('secret_ballots').select('*');
+
+      // Kararları listele
+      const dList = document.getElementById('admin-decisions-list');
+      dList.innerHTML = (decisions || []).map(d => {
+        const dBallots = (ballots || []).filter(b => b.decision_id === d.id);
+        const kabul = dBallots.filter(b => b.choice === 'kabul').length;
+        const ret = dBallots.filter(b => b.choice === 'ret').length;
+        const cekimser = dBallots.filter(b => b.choice === 'cekimser').length;
+
+        const dParts = (participations || []).filter(p => p.decision_id === d.id).map(p => p.member_id);
+        const voterNames = (members || []).filter(m => dParts.includes(m.id)).map(m => m.name);
+
+        return `
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+            <div>
+              <span class="text-xs font-bold bg-slate-100 text-slate-700 px-2 py-1 rounded">${d.code}</span>
+              <h3 class="font-bold text-lg mt-1">${d.title}</h3>
+              <p class="text-sm text-slate-500">${d.description || ''}</p>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="bg-emerald-50 rounded-xl p-3"><div class="text-xl font-bold text-emerald-700">${kabul}</div><div class="text-xs text-emerald-800">Kabul</div></div>
+              <div class="bg-rose-50 rounded-xl p-3"><div class="text-xl font-bold text-rose-700">${ret}</div><div class="text-xs text-rose-800">Ret</div></div>
+              <div class="bg-slate-100 rounded-xl p-3"><div class="text-xl font-bold text-slate-700">${cekimser}</div><div class="text-xs text-slate-600">Çekimser</div></div>
+            </div>
+            <div class="text-xs text-slate-500 pt-1">
+              <strong>Oy Kullananlar (${voterNames.length}/${(members||[]).length}):</strong> ${voterNames.length ? voterNames.join(', ') : 'Henüz oy kullanan yok'}
+            </div>
+          </div>`;
+      }).join('');
+
+      // Üyeleri ve kopyalanabilir WhatsApp linklerini listele
+      const mList = document.getElementById('admin-members-list');
+      const baseUrl = window.location.origin + window.location.pathname;
+      mList.innerHTML = (members || []).map(m => {
+        const link = `${baseUrl}?token=${m.magic_token}`;
+        return `
+          <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="font-semibold text-sm">${m.name}</div>
+              <div class="text-xs text-slate-500">${m.role}</div>
+            </div>
+            <button onclick="copyLink('${link}', this)" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold px-3 py-2 rounded-lg transition">
+              📋 Sihirli Linki Kopyala
+            </button>
+          </div>`;
+      }).join('');
+    }
+
+    function copyLink(link, btn) {
+      navigator.clipboard.writeText(link);
+      btn.innerText = '✓ Kopyalandı (WhatsApp\'a Yapıştır)';
+      setTimeout(() => btn.innerText = '📋 Sihirli Linki Kopyala', 2500);
+    }
+
+    document.getElementById('new-decision-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await db.from('decisions').insert({
+        code: document.getElementById('d-code').value,
+        title: document.getElementById('d-title').value,
+        description: document.getElementById('d-desc').value
+      });
+      e.target.reset();
+      loadAdminView();
+    });
+
+    document.getElementById('new-member-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const randomToken = 'uye-' + Math.random().toString(36).substring(2, 10);
+      await db.from('members').insert({
+        name: document.getElementById('m-name').value,
+        role: document.getElementById('m-role').value || 'Yönetim Kurulu Üyesi',
+        magic_token: randomToken
+      });
+      e.target.reset();
+      loadAdminView();
+    });
+
+    init();
+  </script>
+</body>
+</html>
